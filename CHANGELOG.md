@@ -4,6 +4,9 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 
 ## [Unreleased]
 
+### Fixed
+- Prevented a fatal error during early taxonomy changes, such as WPML upgrades, when WP Rocket has not finished loading.
+
 ## [1.1.2] - 2026-11-04
 
 ### Fixed

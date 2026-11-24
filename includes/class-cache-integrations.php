@@ -373,7 +373,12 @@ final class Cache_Integrations {
 		$purging = true;
 
 		if ( function_exists( 'rocket_clean_domain' ) ) {
-			rocket_clean_domain();
+			if ( function_exists( 'rocket_is_importing' ) ) {
+				rocket_clean_domain();
+			} else {
+				// WP Rocket loads this dependency later in plugins_loaded.
+				add_action( 'init', array( __CLASS__, 'purge_page_caches' ), 20, 0 );
+			}
 		}
 
 		if ( function_exists( 'wp_cache_clear_cache' ) ) {
