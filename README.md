@@ -53,8 +53,8 @@ Eligible HTML pages include a link to their Markdown alternative:
 
 ## Requirements
 
-- **WordPress:** 6.2 or later. The integration workflow is configured to check WordPress 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.0, and 7.1.
-- **PHP:** 7.4 or higher (tested across PHP 7.4, 8.1, 8.4, and 8.5).
+- **WordPress:** 6.2 or later. The integration workflow is configured to check WordPress 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.0, and 7.1, plus non-blocking checks on WordPress 7.2 RC3 with PHP 8.1 and 8.6.
+- **PHP:** 7.4 or higher (tested across PHP 7.4, 8.1, 8.4, 8.5, and 8.6).
 
 ---
 

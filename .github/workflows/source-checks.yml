@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.4', '8.1', '8.4', '8.5']
+        php: ['7.4', '8.1', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -34,14 +34,24 @@ jobs:
         run: bash -n tests/http-smoke.sh
 
   wordpress-integration:
-    name: WordPress ${{ matrix.wordpress }} integration
+    name: WordPress ${{ matrix.wordpress }} / PHP ${{ matrix.php }} integration
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    continue-on-error: ${{ matrix.wordpress == '7.2-beta2' }}
+    continue-on-error: ${{ matrix.wordpress == '7.2-RC3' }}
     strategy:
       fail-fast: false
       matrix:
-        wordpress: ['6.2', '6.3', '6.4', '6.5', '6.6', '6.7', '7.0', '7.1', '7.2-beta2']
+        include:
+          - { wordpress: '6.2', php: '8.1' }
+          - { wordpress: '6.3', php: '8.1' }
+          - { wordpress: '6.4', php: '8.1' }
+          - { wordpress: '6.5', php: '8.1' }
+          - { wordpress: '6.6', php: '8.1' }
+          - { wordpress: '6.7', php: '8.1' }
+          - { wordpress: '7.0', php: '8.1' }
+          - { wordpress: '7.1', php: '8.1' }
+          - { wordpress: '7.2-RC3', php: '8.1' }
+          - { wordpress: '7.2-RC3', php: '8.6' }
     services:
       mysql:
         image: mysql:8.0
@@ -61,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.1'
+          php-version: ${{ matrix.php }}
           extensions: mysqli
           tools: none
           coverage: none

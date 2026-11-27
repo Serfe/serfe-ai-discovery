@@ -181,7 +181,9 @@ $assert_error = function ( $code, $actual, $name ) use ( $assert_same ) {
 $GLOBALS['test_options']['home'] = 'https://example.com/any/public-directory';
 $assert_same( 'https://example.com/any/public-directory/robots.txt', Discovery_Files::root_url( '/robots.txt' ), 'Builds discovery URLs from any configured WordPress home path' );
 $requested_file = new ReflectionMethod( Discovery_Files::class, 'requested_virtual_file' );
-$requested_file->setAccessible( true );
+if ( PHP_VERSION_ID < 80100 ) {
+	$requested_file->setAccessible( true );
+}
 $_SERVER['REQUEST_URI'] = '/any/public-directory/robots.txt';
 $assert_same( 'robots.txt', $requested_file->invoke( null ), 'Recognizes the canonical discovery-file path below the WordPress home path' );
 $GLOBALS['test_options']['home'] = 'https://example.com:8443/any/public-directory/?ignored=query';
