@@ -29,6 +29,7 @@ final class Cache_Integrations {
 
 	/** Register hooks for supported caching plugins. */
 	public static function register_hooks() {
+		add_action( 'updated_option', array( __CLASS__, 'publication_changed' ), 30, 3 );
 		add_filter( 'rocket_cache_reject_uri', array( __CLASS__, 'filter_rocket_reject_uri' ) );
 		add_filter( 'rocket_cache_reject_ua', array( __CLASS__, 'filter_rocket_reject_ua' ) );
 		add_filter( 'rocket_config_file', array( __CLASS__, 'filter_rocket_config_file' ), 10, 1 );
@@ -51,6 +52,20 @@ final class Cache_Integrations {
 
 		add_action( 'wp_cache_cleared', array( __CLASS__, 'on_cache_purged' ), 20, 0 );
 		add_action( 'cache_enabler_complete_cache_cleared', array( __CLASS__, 'on_cache_purged' ), 20, 0 );
+	}
+
+	/** Only explicit publication changes require refreshing existing HTML advertisements. */
+	public static function publication_changed( $option, $old, $updated ) {
+		if ( Settings::OPTION !== $option || ! is_array( $old ) || ! is_array( $updated ) ) {
+			return;
+		}
+		foreach ( array( 'markdown_enabled', 'api_catalog_enabled' ) as $key ) {
+			if ( (int) ( isset( $old[ $key ] ) ? $old[ $key ] : 0 ) !== (int) ( isset( $updated[ $key ] ) ? $updated[ $key ] : 0 ) ) {
+				self::sync_rocket_config();
+				self::purge_page_caches();
+				break;
+			}
+		}
 	}
 
 	/**
@@ -98,6 +113,10 @@ final class Cache_Integrations {
 	 * @return bool
 	 */
 	public static function is_markdown_http_request() {
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? strtok( wp_unslash( $_SERVER['REQUEST_URI'] ), '?' ) : '';
+		if ( preg_match( '#/\.well-known/(?:search/?|mcp/server-card\.json)$#', $path ) ) {
+			return true;
+		}
 		if ( defined( 'DONOTCACHEPAGE' ) && DONOTCACHEPAGE ) {
 			return true;
 		}
@@ -164,7 +183,9 @@ final class Cache_Integrations {
 		if ( ! in_array( $pattern, $uris, true ) ) {
 			$uris[] = $pattern;
 		}
-		return $uris;
+		$uris[] = '/.well-known/search(.*)';
+		$uris[] = '/.well-known/mcp/server-card.json';
+		return array_values( array_unique( $uris ) );
 	}
 
 	/**
@@ -289,6 +310,9 @@ final class Cache_Integrations {
 	public static function cached_agent_link_header_strings( $homepage_only = false ) {
 		$headers = array();
 		if ( $homepage_only ) {
+			if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::available() && get_option( MCP_Discovery::OPTION, '' ) ) {
+				$headers[] = sprintf( 'Link: <%s>; rel="describedby"; type="application/json"', esc_url_raw( home_url( MCP_Discovery::PATH ) ) );
+			}
 			if ( class_exists( __NAMESPACE__ . '\Settings' ) && class_exists( __NAMESPACE__ . '\Discovery' ) && Settings::api_catalog_enabled() ) {
 				$catalog_url = home_url( Discovery::API_CATALOG_PATH );
 				$rest_url    = function_exists( 'rest_url' ) ? rest_url() : home_url( '/wp-json/' );
@@ -302,7 +326,7 @@ final class Cache_Integrations {
 			return $headers;
 		}
 
-		$links = get_transient( Readiness::LINK_HEADERS_CACHE_KEY );
+		$links = ( new Readiness() )->agent_discovery_links();
 		if ( ! is_array( $links ) ) {
 			return $headers;
 		}
@@ -329,7 +353,7 @@ final class Cache_Integrations {
 	 */
 	public static function rocket_config_signature() {
 		$payload = array(
-			'version' => '2',
+			'version' => '3',
 			'common'  => self::cached_agent_link_header_strings( false ),
 			'home'    => self::cached_agent_link_header_strings( true ),
 		);
@@ -338,7 +362,7 @@ final class Cache_Integrations {
 
 	/** Invalidate the plugin Markdown cache when an external cache flush is detected. */
 	public static function on_cache_purged() {
-		Markdown_Cache::invalidate( 'cache_sync' );
+		// HTML cache lifetime is independent of generated Markdown revisions.
 	}
 
 	/**

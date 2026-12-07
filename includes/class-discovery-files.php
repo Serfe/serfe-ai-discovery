@@ -452,6 +452,7 @@ final class Discovery_Files {
 		);
 		if ( 'llms.txt' === $name && class_exists( __NAMESPACE__ . '\\Readiness' ) ) {
 			delete_transient( Readiness::LINK_HEADERS_CACHE_KEY );
+			delete_option( Readiness::LINK_HEADERS_OPTION );
 		}
 		$check = self::validate_current( $name, true );
 		$url   = self::root_url( '/' . $name );
@@ -670,6 +671,7 @@ final class Discovery_Files {
 		);
 		if ( 'llms.txt' === $name && class_exists( __NAMESPACE__ . '\\Readiness' ) ) {
 			delete_transient( Readiness::LINK_HEADERS_CACHE_KEY );
+			delete_option( Readiness::LINK_HEADERS_OPTION );
 		}
 		$check = self::validate_current( $name, true );
 		return array(

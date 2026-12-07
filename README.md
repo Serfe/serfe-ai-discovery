@@ -56,7 +56,31 @@ Eligible HTML pages include a link to their Markdown alternative:
 - **WordPress:** 6.2 or later. The integration workflow checks WordPress 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.0, and 7.1, plus blocking checks on WordPress 7.2 RC5 with PHP 8.1 and 8.6. WordPress 7.2 final was not available when 1.1.3 was prepared.
 - **PHP:** 7.4 or higher (tested across PHP 7.4, 8.1, 8.4, 8.5, and 8.6).
 
-Optional `llms.txt` and sitemap Link headers are read from a verified cache on public requests. A cache miss does not make HTTP requests to discover those resources: run Discovery Checks in the administration panel to verify them and populate the cache for 24 hours. After it expires, run the checks again to restore these optional headers. WP Rocket may continue serving previously cached headers until its cache is purged, and its configuration synchronization still runs during plugin boot; this change removes the discovery HTTP requests from the public cache-miss path.
+Optional `llms.txt` and sitemap Link headers use persisted verification state, independent of disposable diagnostic transients. Run Discovery Checks to initialize it. Daily scheduled checks reverify resources; the last verification remains usable for at most seven days on dynamic responses. No public cache miss probes URLs. Administrator checks synchronize supported integrations and retry missing homepage headers once, purging only the WP Rocket homepage when necessary. External caches can retain older headers until refreshed. WP Rocket configuration inspection runs in administration and verification events, not public plugin boot.
+
+## Persistent Markdown Cache
+
+Generated documents are guarded data files under `WP_CONTENT_DIR/cache/serfe-ai-discovery/site-{blog-id}`. Eligibility is checked before every read. Content and metadata changes invalidate the affected document and collections; global configuration changes invalidate all documents. Regeneration happens on the next Markdown request, not while saving a page. HTML page-cache purges and transient cleanup do not invalidate Markdown.
+
+Entries expire after 24 hours and are limited to 512 KiB of Markdown each. Approximate per-site admission limits are 2,000 entries and 100 MiB, reconciled by bounded hourly WP-Cron maintenance. Concurrent admission may temporarily overshoot these approximate limits. Maintenance does not run inside the Markdown generator or ordinary HTML callbacks. Configure a system cron for reliable WordPress scheduled maintenance on low-traffic sites.
+
+Files have an immediate PHP exit guard and JSON-escaped payloads; the plugin reads them as data, never includes them. Apache and IIS access-denial files provide additional protection. Nginx administrators should deny HTTP access to this cache directory. No location under a document root can protect data if the server is misconfigured to return PHP source. Files contain only otherwise eligible public representations, but old files can outlive a visibility change until maintenance; they must not be served statically.
+
+Missing directories, unwritable storage, corrupt entries and concurrent deletion degrade to generation without persistence. A nonblocking per-site lock serializes persistence and admission accounting without waiting for another generator. Contending misses generate without persisting; cache hits never acquire this lock. HTTP Markdown responses remain `private, no-store`.
+
+Custom integrations can invalidate a source with `do_action( 'serfe_ai_discovery_invalidate_post', $post_id )`. Direct SQL changes that bypass WordPress hooks require explicit invalidation. HTML caches continue to be managed by their own plugins.
+
+## Search for Agents
+
+Enabling Markdown also publishes `GET /.well-known/search?q={query}`. The endpoint uses bounded native WordPress keyword search, not semantic search or an external AI service. It returns up to ten eligible public results from a candidate window of thirty, with canonical URLs and short plain-text extracts. It never renders shortcodes or full page templates to build results. A limited candidate window can produce fewer results than an unrestricted site search.
+
+HTML pages advertise `agent:endpoint`, `agent:method`, `agent:instructions` and `agent:documentation`; Markdown documents carry the corresponding `agent:` front matter. Queries must be nonempty and at most 300 bytes. Unsupported methods return 405; invalid queries return 400. Results are not stored as arbitrary query-keyed files or HTML page-cache entries. Password-protected, private, excluded and ineligible sources are omitted, including explicit Yoast per-post noindex exclusions. Existing content restrictions must still be represented by the plugin's eligibility policy or configured exclusions; third-party access plugins are not automatically supported.
+
+## MCP Server Discovery
+
+The **MCP Server** tab integrates only with the official WordPress MCP Adapter plugin. Administrators explicitly select a registered HTTP server and enable discovery; no server, tool, permission or authentication setting is created or changed. Disabling discovery withdraws our document without disabling the MCP server.
+
+The public `/.well-known/mcp/server-card.json` endpoint follows the current [v1 Server Card schema](https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json), with server identity and a `streamable-http` remote. Older scanner guidance describes `serverInfo`, capabilities and an older draft; those claims are intentionally not fabricated. Tools and negotiated capabilities depend on authenticated runtime access and are not part of the current static card schema. The endpoint resolves the selected server against the live Adapter HTTP routes and returns 404 if it is no longer available. Protected endpoints are reported separately from public card verification; checks never execute MCP tools.
 
 ---
 

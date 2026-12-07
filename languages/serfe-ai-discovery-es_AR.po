@@ -945,11 +945,12 @@ msgid "Optional external validation"
 msgstr "Validación externa opcional"
 
 msgid ""
-"Open \"Is It Agent-Ready\" in a new tab to check the publicly deployed site. "
-"No request is sent until you select this button."
+"Open \"Is It Agent-Ready\" in a new tab to check the publicly deployed site."
+" No request is sent until you select this button."
 msgstr ""
 "Abre \"Is It Agent-Ready\" en una pestaña nueva para comprobar el sitio "
-"público desplegado. No se envía ninguna solicitud hasta que selecciones este botón."
+"público desplegado. No se envía ninguna solicitud hasta que selecciones este"
+" botón."
 
 msgid "Check this site with \"Is It Agent-Ready\""
 msgstr "Comprobar este sitio con \"Is It Agent-Ready\""
@@ -1518,3 +1519,176 @@ msgstr ""
 
 msgid "Request a GEO Assessment"
 msgstr "Solicitar una evaluación GEO"
+
+msgid ""
+"Search public site content with keywords. Results are returned in Markdown."
+msgstr ""
+"Busque contenido público del sitio mediante palabras clave. Los resultados "
+"se devuelven en Markdown."
+
+msgid "No public results found."
+msgstr "No se encontraron resultados públicos."
+
+msgid "Provide a search query of at most 300 bytes."
+msgstr "Introduzca una consulta de búsqueda de hasta 300 bytes."
+
+msgid "You are not allowed to manage MCP discovery."
+msgstr "No tiene permisos para administrar el descubrimiento MCP."
+
+msgid "Select a published HTTP server from the official MCP Adapter."
+msgstr "Seleccione un servidor HTTP publicado por el MCP Adapter oficial."
+
+msgid "MCP Server"
+msgstr "Servidor MCP"
+
+msgid ""
+"Discovery publishes connection metadata only. It does not activate servers, "
+"expose tools or change authentication."
+msgstr ""
+"El descubrimiento solo publica metadatos de conexión. No activa servidores, "
+"expone herramientas ni cambia la autenticación."
+
+msgid "Official MCP Adapter is active."
+msgstr "El MCP Adapter oficial está activo."
+
+msgid ""
+"Official MCP Adapter is not active. Install and activate it to configure "
+"discovery."
+msgstr ""
+"El MCP Adapter oficial no está activo. Instálelo y actívelo para configurar "
+"el descubrimiento."
+
+msgid "Discovery enabled. Run checks to verify public availability."
+msgstr ""
+"Descubrimiento habilitado. Ejecute las comprobaciones para verificar la "
+"disponibilidad pública."
+
+msgid "Discovery disabled or the selected HTTP server is unavailable."
+msgstr ""
+"Descubrimiento deshabilitado o servidor HTTP seleccionado no disponible."
+
+msgid "Published HTTP server"
+msgstr "Servidor HTTP publicado"
+
+msgid "Enable MCP Server Discovery"
+msgstr "Habilitar descubrimiento del servidor MCP"
+
+msgid "No compatible HTTP server is published by the official MCP Adapter."
+msgstr "El MCP Adapter oficial no publica ningún servidor HTTP compatible."
+
+msgid "Disable MCP Server Discovery"
+msgstr "Deshabilitar descubrimiento del servidor MCP"
+
+msgid ""
+"The homepage could not be checked. A timeout does not prove that Link "
+"headers are missing."
+msgstr ""
+"No se pudo comprobar la página de inicio. Un tiempo de espera agotado no "
+"demuestra que falten cabeceras Link."
+
+msgid "The homepage advertises the enabled, verified discovery resources."
+msgstr ""
+"La página de inicio anuncia los recursos de descubrimiento habilitados y "
+"verificados."
+
+msgid ""
+"Enable discovery for a published official MCP Adapter server in the MCP "
+"Server tab."
+msgstr ""
+"Habilite el descubrimiento de un servidor publicado por el MCP Adapter "
+"oficial en la pestaña Servidor MCP."
+
+msgid ""
+"The registered HTTP endpoint requires authentication. Protocol access has "
+"not been verified; no tools were executed."
+msgstr ""
+"El endpoint HTTP registrado requiere autenticación. No se ha verificado el "
+"acceso al protocolo ni se han ejecutado herramientas."
+
+msgid ""
+"The HTTP server is registered. Discovery does not verify authenticated "
+"protocol operations or execute tools."
+msgstr ""
+"El servidor HTTP está registrado. El descubrimiento no verifica operaciones "
+"autenticadas del protocolo ni ejecuta herramientas."
+
+msgid "MCP Server Discovery is disabled or unavailable."
+msgstr ""
+"El descubrimiento del servidor MCP está deshabilitado o no está disponible."
+
+msgid "The public Server Card matches the selected MCP Adapter HTTP server."
+msgstr ""
+"La Server Card pública corresponde al servidor HTTP de MCP Adapter "
+"seleccionado."
+
+msgid ""
+"The public Server Card could not be verified or does not match the selected "
+"server."
+msgstr ""
+"No se pudo verificar la Server Card pública o no corresponde al servidor "
+"seleccionado."
+
+msgid "Search for Agents"
+msgstr "Búsqueda para agentes"
+
+msgid "Search for Agents is enabled with Markdown."
+msgstr "La búsqueda para agentes se habilita junto con Markdown."
+
+msgid "The public search endpoint returns recognizable Markdown results."
+msgstr ""
+"El endpoint público de búsqueda devuelve resultados Markdown reconocibles."
+
+msgid ""
+"The public search endpoint could not be verified as Markdown search results."
+msgstr ""
+"No se pudo verificar que el endpoint público de búsqueda devuelva resultados"
+" Markdown."
+
+msgid "Search discovery metadata"
+msgstr "Metadatos de descubrimiento de búsqueda"
+
+msgid "HTML advertises the search endpoint and usage instructions."
+msgstr "El HTML anuncia el endpoint de búsqueda y sus instrucciones de uso."
+
+msgid ""
+"Search metadata is missing or could not be verified. Refresh the homepage "
+"cache and run checks again."
+msgstr ""
+"Los metadatos de búsqueda faltan o no pudieron verificarse. Actualice la "
+"caché de la página de inicio y repita las comprobaciones."
+
+msgid ""
+"File cache available. HTML page caches and transient cleanup are "
+"independent."
+msgstr ""
+"Caché de archivos disponible. La caché HTML y la limpieza de transients son "
+"independientes."
+
+msgid "File cache is not writable. Markdown is generated without persistence."
+msgstr ""
+"No se puede escribir en la caché de archivos. Markdown se genera sin "
+"persistencia."
+
+msgid ""
+"Search for Agents is enabled with Markdown. It searches eligible public "
+"content using WordPress keyword search."
+msgstr ""
+"La búsqueda para agentes se habilita con Markdown. Busca contenido público "
+"elegible mediante la búsqueda por palabras clave de WordPress."
+
+msgid ""
+"Markdown cache invalidated. Documents regenerate on their next Markdown "
+"request."
+msgstr ""
+"Caché Markdown invalidada. Los documentos se regenerarán en su próxima "
+"solicitud Markdown."
+
+msgid "Configure discovery in the MCP Server tab and run checks."
+msgstr ""
+"Configure el descubrimiento en la pestaña Servidor MCP y ejecute las "
+"comprobaciones."
+
+msgid "Enabled with Markdown. Run checks to verify the endpoint."
+msgstr ""
+"Habilitado con Markdown. Ejecute las comprobaciones para verificar el "
+"endpoint."

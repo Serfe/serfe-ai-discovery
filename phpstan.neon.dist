@@ -4,6 +4,8 @@ includes:
 parameters:
     level: 2
     phpVersion: 70400
+    scanFiles:
+        - tests/bootstrap/mcp-stubs.php
     paths:
         - serfe-ai-discovery.php
         - includes

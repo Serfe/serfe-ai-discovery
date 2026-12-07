@@ -4,6 +4,18 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 
 ## [Unreleased]
 
+### Added
+- Public keyword search for agents, enabled with Markdown, with HTML and Markdown discovery metadata and dedicated checks.
+- Opt-in MCP Server discovery for published HTTP servers from the official WordPress MCP Adapter, with a dedicated settings tab and public v1 Server Card.
+
+### Changed
+- Store generated Markdown in guarded files under `wp-content/cache/serfe-ai-discovery`, independently of transient cleanup and HTML page-cache purges. Editing content invalidates its document and collections without flushing unrelated pages.
+- Persist verified discovery links separately from diagnostic transients and revalidate them in scheduled maintenance. Administrator-run checks retry missing homepage headers once after synchronizing supported cache integrations.
+- Move WP Rocket configuration inspection out of public plugin boot into administrative and discovery refresh events.
+
+### Fixed
+- Keep public-only eligibility checks before every Markdown cache read and search result; protected content is not exposed by an authenticated search request.
+
 ## [1.1.3] - 2026-12-07
 
 ### Changed
