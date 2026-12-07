@@ -71,7 +71,7 @@ $assert_same( '[Video](https://example.com/video.mp4)', $converter->convert( '<v
 $assert_same( "![First](https://example.com/first.jpg)\n\n![Second](https://example.com/second.jpg)", $converter->convert( '<figure><img src="https://example.com/first.jpg" alt="First"></figure><figure><img src="https://example.com/second.jpg" alt="Second"></figure>' ), 'Separates saved Gutenberg gallery images into Markdown blocks' );
 $assert_same( 2, Response::estimate_tokens( 'One two' ), 'Estimates Markdown tokens when no tokenizer is installed' );
 
-// Verify WordPress 6.2 to 7.1 and PHP 7.4+ headers.
+// Verify WordPress 6.2+ and PHP 7.4+ headers.
 $main_php = file_get_contents( dirname( __DIR__ ) . '/serfe-ai-discovery.php' );
 preg_match( '/\*\s*Requires at least:\s*(.+)$/m', $main_php, $m_wp );
 preg_match( '/\*\s*Requires PHP:\s*(.+)$/m', $main_php, $m_php );
@@ -83,7 +83,7 @@ preg_match( '/^Requires at least:\s*(.+)$/m', $readme, $r_wp );
 preg_match( '/^Tested up to:\s*(.+)$/m', $readme, $r_tested );
 preg_match( '/^Requires PHP:\s*(.+)$/m', $readme, $r_php );
 $assert_same( '6.2', isset( $r_wp[1] ) ? trim( $r_wp[1] ) : '', 'Readme declares Requires at least: 6.2' );
-$assert_same( '7.1', isset( $r_tested[1] ) ? trim( $r_tested[1] ) : '', 'Readme declares Tested up to: 7.1' );
+$assert_same( '7.2', isset( $r_tested[1] ) ? trim( $r_tested[1] ) : '', 'Readme declares Tested up to: 7.2' );
 $assert_same( '7.4', isset( $r_php[1] ) ? trim( $r_php[1] ) : '', 'Readme declares Requires PHP: 7.4' );
 
 if ( $failures ) {

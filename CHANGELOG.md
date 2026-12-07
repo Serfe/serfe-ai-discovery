@@ -4,6 +4,11 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-07
+
+### Changed
+- Confirmed compatibility with WordPress 7.2 RC5 on PHP 8.1 and 8.6.
+
 ### Fixed
 - Prevented a fatal error during early taxonomy changes, such as WPML upgrades, when WP Rocket has not finished loading.
 
