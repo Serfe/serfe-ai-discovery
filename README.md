@@ -56,6 +56,8 @@ Eligible HTML pages include a link to their Markdown alternative:
 - **WordPress:** 6.2 or later. The integration workflow checks WordPress 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.0, and 7.1, plus blocking checks on WordPress 7.2 RC5 with PHP 8.1 and 8.6. WordPress 7.2 final was not available when 1.1.3 was prepared.
 - **PHP:** 7.4 or higher (tested across PHP 7.4, 8.1, 8.4, 8.5, and 8.6).
 
+Optional `llms.txt` and sitemap Link headers are read from a verified cache on public requests. A cache miss does not make HTTP requests to discover those resources: run Discovery Checks in the administration panel to verify them and populate the cache for 24 hours. After it expires, run the checks again to restore these optional headers. WP Rocket may continue serving previously cached headers until its cache is purged, and its configuration synchronization still runs during plugin boot; this change removes the discovery HTTP requests from the public cache-miss path.
+
 ---
 
 ## Translations

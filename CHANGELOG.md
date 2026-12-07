@@ -11,6 +11,7 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 
 ### Fixed
 - Prevented a fatal error during early taxonomy changes, such as WPML upgrades, when WP Rocket has not finished loading.
+- Removed synchronous llms.txt and sitemap requests from public Link-header cache misses. Run Discovery Checks to refresh verified links for 24 hours.
 
 ## [1.1.2] - 2026-11-04
 

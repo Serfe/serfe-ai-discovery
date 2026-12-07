@@ -18,7 +18,7 @@ final class Readiness {
 	const CACHE_KEY              = 'serfe_ai_discovery_readiness_v1';
 	const CACHE_TTL              = 300;
 	const LINK_HEADERS_CACHE_KEY = 'serfe_ai_discovery_agent_links_v1';
-	const LINK_HEADERS_CACHE_TTL = 300;
+	const LINK_HEADERS_CACHE_TTL = 86400;
 
 	/** Register the diagnostic refresh action on the plugin settings screen. */
 	public function register_hooks() {
@@ -230,19 +230,10 @@ final class Readiness {
 		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $date->getTimestamp(), $timezone );
 	}
 
-	/** Return cached or newly verified Link header resources for public requests. */
+	/** Public requests must never perform synchronous discovery probes on cache miss. */
 	public function agent_discovery_links() {
 		$cached = get_transient( self::LINK_HEADERS_CACHE_KEY );
-		if ( is_array( $cached ) ) {
-			return $cached;
-		}
-
-		$links = self::agent_discovery_links_from_checks( $this->check_llms(), $this->check_sitemap() );
-		set_transient( self::LINK_HEADERS_CACHE_KEY, $links, self::LINK_HEADERS_CACHE_TTL );
-		if ( class_exists( __NAMESPACE__ . '\Cache_Integrations' ) ) {
-			Cache_Integrations::sync_rocket_config();
-		}
-		return $links;
+		return is_array( $cached ) ? $cached : array();
 	}
 
 	/**

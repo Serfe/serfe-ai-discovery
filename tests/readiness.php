@@ -14,6 +14,10 @@ function get_option( $option ) {
 	return 'date_format' === $option ? 'd/m/Y' : 'H:i';
 }
 
+function get_transient( $key ) {
+	return isset( $GLOBALS['readiness_test_transients'][ $key ] ) ? $GLOBALS['readiness_test_transients'][ $key ] : false;
+}
+
 function wp_timezone() {
 	return new DateTimeZone( 'America/Argentina/Buenos_Aires' );
 }
@@ -30,6 +34,8 @@ require_once dirname( __DIR__ ) . '/includes/class-discovery-files.php';
 require_once dirname( __DIR__ ) . '/includes/class-readiness.php';
 
 use Serfe\AI_Discovery\Readiness;
+
+$GLOBALS['readiness_test_transients'] = array();
 
 $failures = array();
 $tests    = 0;
@@ -99,6 +105,17 @@ $assert_same(
 	Readiness::agent_discovery_links_from_checks( array( 'status' => 'fail' ), array( 'status' => 'fail' ) ),
 	'Does not announce unavailable discovery resources'
 );
+$readiness = new Readiness();
+$assert_same( array(), $readiness->agent_discovery_links(), 'Cache miss omits optional Link headers without probing public URLs' );
+$GLOBALS['readiness_test_transients'][ Readiness::LINK_HEADERS_CACHE_KEY ] = array(
+	array( 'url' => 'https://example.com/llms.txt', 'rel' => 'describedby', 'type' => 'text/plain' ),
+);
+$assert_same(
+	$GLOBALS['readiness_test_transients'][ Readiness::LINK_HEADERS_CACHE_KEY ],
+	$readiness->agent_discovery_links(),
+	'Returns previously verified Link headers from the cache'
+);
+$assert_same( 86400, Readiness::LINK_HEADERS_CACHE_TTL, 'Keeps verified Link headers for 24 hours' );
 $assert_same( true, Readiness::is_same_origin_url( 'https://example.com/sitemap.xml' ), 'Allows same-origin validation' );
 $assert_same( false, Readiness::is_same_origin_url( 'https://other.example/sitemap.xml' ), 'Rejects external validation' );
 $assert_same( false, Readiness::is_same_origin_url( 'https://example.com:8443/sitemap.xml' ), 'Rejects a different port' );
