@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Serfe AI Discovery 1.1.2\n"
-"Report-Msgid-Bugs-To: https://github.com/Serfe/serfe-ai-discovery/issues\n"
+"Project-Id-Version: Serfe AI Discovery 1.1.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: \n"
+"POT-Creation-Date: 2026-12-09T13:49:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: serfe-ai-discovery\n"
@@ -28,6 +28,15 @@ msgstr ""
 
 #. Author URI of the plugin
 msgid "https://www.serfe.com/en/"
+msgstr ""
+
+msgid "Search public site content with keywords. Results are returned in Markdown."
+msgstr ""
+
+msgid "No public results found."
+msgstr ""
+
+msgid "Provide a search query of at most 300 bytes."
 msgstr ""
 
 msgid "Previous page"
@@ -515,6 +524,171 @@ msgstr ""
 msgid "The public response does not match the current virtual file, or it could not be reached."
 msgstr ""
 
+msgid "Use a public HTTPS endpoint without credentials, query parameters or fragments. Same-site HTTP is allowed for local development."
+msgstr ""
+
+msgid "Provide a server name and an exact version, without HTML."
+msgstr ""
+
+msgid "Use an exact server version, not a version range."
+msgstr ""
+
+msgid "You are not allowed to manage MCP discovery."
+msgstr ""
+
+msgid "Select a published HTTP server from the official MCP Adapter."
+msgstr ""
+
+msgid "MCP Server"
+msgstr ""
+
+msgid "Publish connection details so agents can find your existing MCP server. This does not create a server or change its permissions."
+msgstr ""
+
+msgid "Choose your server"
+msgstr ""
+
+msgid "Enable discovery"
+msgstr ""
+
+msgid "Run checks"
+msgstr ""
+
+msgid "Discovery status"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Selected server unavailable"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Agents discover this connection URL through your public Server Card."
+msgstr ""
+
+msgid "View public Server Card"
+msgstr ""
+
+msgid "No Server Card is published. Configure a server below, then enable discovery."
+msgstr ""
+
+msgid "Disabling removes this plugin's public card, not your MCP server. Your custom endpoint details are kept for reuse."
+msgstr ""
+
+msgid "Disable MCP Server Discovery"
+msgstr ""
+
+msgid "Server configuration"
+msgstr ""
+
+msgid "Official MCP Adapter is active."
+msgstr ""
+
+msgid "Official Adapter not detected. You can still use a custom endpoint."
+msgstr ""
+
+msgid "Server source"
+msgstr ""
+
+msgid "Choose a detected Adapter server, or select Custom MCP endpoint to connect a server you already operate."
+msgstr ""
+
+msgid "Custom MCP endpoint"
+msgstr ""
+
+msgid "Automatic configuration"
+msgstr ""
+
+msgid "The Adapter supplies the URL, name and version automatically. No custom fields are needed. Save your selection, then run checks."
+msgstr ""
+
+msgid "Connect your AI client"
+msgstr ""
+
+msgid "Create an Application Password"
+msgstr ""
+
+msgid "Add your site to your AI client"
+msgstr ""
+
+msgid "Test the connection"
+msgstr ""
+
+msgid "Follow the official MCP Adapter documentation for requirements, authentication and instructions for your client."
+msgstr ""
+
+msgid "MCP Adapter: connection guide for site owners"
+msgstr ""
+
+msgid "Your server details"
+msgstr ""
+
+msgid "To connect your AI client, follow your MCP provider's instructions for setup, authentication and connection testing. This plugin only publishes discovery metadata."
+msgstr ""
+
+msgid "Paste the Streamable HTTP connection URL supplied by your server, not its homepage or Server Card URL."
+msgstr ""
+
+msgid "Use the name reported by your MCP server. Agents see this name in the public card."
+msgstr ""
+
+msgid "Use the version reported by your server, for example 1.2.3. This is not the MCP protocol version."
+msgstr ""
+
+msgid "Public endpoint URL"
+msgstr ""
+
+msgid "Server name"
+msgstr ""
+
+msgid "Exact server version"
+msgstr ""
+
+msgid "Streamable HTTP only. Use a public HTTPS URL, without tokens, credentials or query parameters. Authentication stays on your server; clients supply their own credentials."
+msgstr ""
+
+msgid "Connection metadata is public. Saving does not contact the endpoint or verify MCP compatibility."
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Enable MCP Server Discovery"
+msgstr ""
+
+msgid "Validate discovery"
+msgstr ""
+
+msgid "Run checks after saving. A valid public card does not prove authenticated protocol access. No MCP tools are executed."
+msgstr ""
+
+msgid "What should I expect?"
+msgstr ""
+
+msgid "The Server Card check confirms that your public JSON matches the saved configuration. Protocol access can remain unverified when authentication is required or the endpoint is custom; this is separate from card publication."
+msgstr ""
+
+msgid "No current MCP results. Enable discovery and run checks to validate the saved configuration."
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Not verified"
+msgstr ""
+
+msgid "Not applicable"
+msgstr ""
+
+msgid "Uses the current MCP Server Card v1 schema. Older scanner guidance requests serverInfo and static capabilities; capabilities are negotiated at runtime and are not advertised here."
+msgstr ""
+
 msgid "Settings"
 msgstr ""
 
@@ -594,9 +768,6 @@ msgstr ""
 msgid "Include live public URLs only. Exclude redirects, noindex content, duplicates, private pages, search pages, cart, checkout, and account pages."
 msgstr ""
 
-msgid "Run checks"
-msgstr ""
-
 msgid "Purge cache & run checks"
 msgstr ""
 
@@ -663,13 +834,13 @@ msgstr ""
 msgid "Agent discovery Link headers"
 msgstr ""
 
+msgid "The homepage could not be checked. A timeout does not prove that Link headers are missing."
+msgstr ""
+
 msgid "The discovery files are valid, but the homepage response did not include the expected HTTP Link headers."
 msgstr ""
 
-msgid "Link headers advertise llms.txt and the XML sitemap."
-msgstr ""
-
-msgid "Link headers advertise the detected resource. Create the missing llms.txt or XML sitemap to advertise both."
+msgid "The homepage advertises the enabled, verified discovery resources."
 msgstr ""
 
 msgid "The local resources could not be verified. Create llms.txt and an XML sitemap, then run the checks again."
@@ -711,7 +882,52 @@ msgstr ""
 msgid "MCP server"
 msgstr ""
 
+msgid "Select an official Adapter server or a custom endpoint in the MCP Server tab."
+msgstr ""
+
+msgid "Custom endpoint declared by the administrator. Protocol and authentication are not verified; no outbound request or tool execution was performed."
+msgstr ""
+
+msgid "The registered HTTP endpoint requires authentication. Protocol access has not been verified; no tools were executed."
+msgstr ""
+
+msgid "The HTTP server is registered. Discovery does not verify authenticated protocol operations or execute tools."
+msgstr ""
+
 msgid "No MCP server is registered with this site."
+msgstr ""
+
+msgid "MCP Server Card"
+msgstr ""
+
+msgid "MCP Server Discovery is disabled or unavailable."
+msgstr ""
+
+msgid "The public Server Card matches the configured MCP endpoint."
+msgstr ""
+
+msgid "The public Server Card could not be verified or does not match the selected server."
+msgstr ""
+
+msgid "Search for Agents"
+msgstr ""
+
+msgid "Search for Agents is enabled with Markdown."
+msgstr ""
+
+msgid "The public search endpoint returns recognizable Markdown results."
+msgstr ""
+
+msgid "The public search endpoint could not be verified as Markdown search results."
+msgstr ""
+
+msgid "Search discovery metadata"
+msgstr ""
+
+msgid "HTML advertises the search endpoint and usage instructions."
+msgstr ""
+
+msgid "Search metadata is missing or could not be verified. Refresh the homepage cache and run checks again."
 msgstr ""
 
 msgid "OAuth protected resource"
@@ -784,9 +1000,6 @@ msgstr ""
 msgid "Could not verify"
 msgstr ""
 
-msgid "Not applicable"
-msgstr ""
-
 msgid "No valid Agent Skills index was found."
 msgstr ""
 
@@ -833,12 +1046,6 @@ msgid "Disable Markdown support"
 msgstr ""
 
 msgid "Enable Markdown support"
-msgstr ""
-
-msgid "Enabled"
-msgstr ""
-
-msgid "Disabled"
 msgstr ""
 
 msgid "Enables Markdown negotiation for all public published content (Posts, Pages, Products, Custom Post Types) and public archives."
@@ -924,7 +1131,16 @@ msgstr ""
 msgid "Markdown Cache Management"
 msgstr ""
 
-msgid "Generated Markdown cache has been regenerated."
+msgid "File cache available. HTML page caches and transient cleanup are independent."
+msgstr ""
+
+msgid "File cache is not writable. Markdown is generated without persistence."
+msgstr ""
+
+msgid "Search for Agents is enabled with Markdown. It searches eligible public content using WordPress keyword search."
+msgstr ""
+
+msgid "Markdown cache invalidated. Documents regenerate on their next Markdown request."
 msgstr ""
 
 msgid "Generated Markdown is stored on this server and invalidated automatically whenever content is saved or edited."
@@ -977,10 +1193,13 @@ msgstr ""
 msgid "Run the local discovery checks to inspect this optional public resource."
 msgstr ""
 
-msgid "MCP Server Card"
+msgid "Configure discovery in the MCP Server tab and run checks."
 msgstr ""
 
 msgid "Server Card configuration and publication are not available in this version."
+msgstr ""
+
+msgid "Enabled with Markdown. Run checks to verify the endpoint."
 msgstr ""
 
 msgid "WordPress AI discovery overview"

@@ -116,9 +116,9 @@ $assert_true = function ( $condition, $name ) use ( &$failures, &$tests ) {
 $initial_uris  = array( '/sample-page/' );
 $rejected_uris = Cache_Integrations::filter_rocket_reject_uri( $initial_uris );
 $assert_true( in_array( '/(.*)\.md(?:/.*)?$', $rejected_uris, true ), 'Rejects .md URIs in WP Rocket' );
-$assert_same( 2, count( $rejected_uris ), 'Appends to existing rejected URIs without duplicates' );
+$assert_same( 4, count( $rejected_uris ), 'Appends Markdown and agent routes without duplicates' );
 $rejected_again = Cache_Integrations::filter_rocket_reject_uri( $rejected_uris );
-$assert_same( 2, count( $rejected_again ), 'Does not duplicate pattern when called repeatedly' );
+$assert_same( 4, count( $rejected_again ), 'Does not duplicate pattern when called repeatedly' );
 
 $litespeed_uris = Cache_Integrations::filter_litespeed_exclude_uri( array( '/cart/' ) );
 $assert_true( in_array( '/(.*)\.md$', $litespeed_uris, true ), 'Excludes .md URIs in LiteSpeed Cache' );
@@ -193,7 +193,7 @@ $assert_same( 'litespeed_control_set_nocache', $GLOBALS['cache_test_actions'][0]
 $gen_before = Markdown_Cache::state()['generation'];
 Cache_Integrations::on_cache_purged();
 $gen_after = Markdown_Cache::state()['generation'];
-$assert_same( $gen_before + 1, $gen_after, 'Advances Markdown cache generation on external cache purge' );
+$assert_same( $gen_before, $gen_after, 'External HTML purge preserves Markdown cache generation' );
 
 // 8. Check purge_page_caches does not fatal error without cache plugins active.
 Cache_Integrations::purge_page_caches();

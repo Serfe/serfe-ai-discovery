@@ -4,7 +4,7 @@
  * Description: Publishes approved public WordPress content as alternative Markdown and discovery signals.
  * Author: Serfe
  * Author URI: https://www.serfe.com/en/
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * License: GPLv2 or later
@@ -48,6 +48,8 @@ require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-exclusions.php';
 require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-markdown-cache.php';
 require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-cache-integrations.php';
 require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-discovery.php';
+require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-agent-search.php';
+require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-mcp-discovery.php';
 require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-readiness.php';
 require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-discovery-files.php';
 require_once SERFE_AI_DISCOVERY_PATH . 'includes/class-discovery-files-admin.php';

@@ -945,11 +945,12 @@ msgid "Optional external validation"
 msgstr "Validación externa opcional"
 
 msgid ""
-"Open \"Is It Agent-Ready\" in a new tab to check the publicly deployed site. "
-"No request is sent until you select this button."
+"Open \"Is It Agent-Ready\" in a new tab to check the publicly deployed site."
+" No request is sent until you select this button."
 msgstr ""
 "Abre \"Is It Agent-Ready\" en una pestaña nueva para comprobar el sitio "
-"público desplegado. No se envía ninguna solicitud hasta que selecciones este botón."
+"público desplegado. No se envía ninguna solicitud hasta que selecciones este"
+" botón."
 
 msgid "Check this site with \"Is It Agent-Ready\""
 msgstr "Comprobar este sitio con \"Is It Agent-Ready\""
@@ -1518,3 +1519,411 @@ msgstr ""
 
 msgid "Request a GEO Assessment"
 msgstr "Solicitar una evaluación GEO"
+
+msgid ""
+"Search public site content with keywords. Results are returned in Markdown."
+msgstr ""
+"Busque contenido público del sitio mediante palabras clave. Los resultados "
+"se devuelven en Markdown."
+
+msgid "No public results found."
+msgstr "No se encontraron resultados públicos."
+
+msgid "Provide a search query of at most 300 bytes."
+msgstr "Introduzca una consulta de búsqueda de hasta 300 bytes."
+
+msgid "You are not allowed to manage MCP discovery."
+msgstr "No tiene permisos para administrar el descubrimiento MCP."
+
+msgid "Select a published HTTP server from the official MCP Adapter."
+msgstr "Seleccione un servidor HTTP publicado por el MCP Adapter oficial."
+
+msgid "MCP Server"
+msgstr "Servidor MCP"
+
+msgid ""
+"Discovery publishes connection metadata only. It does not activate servers, "
+"expose tools or change authentication."
+msgstr ""
+"El descubrimiento solo publica metadatos de conexión. No activa servidores, "
+"expone herramientas ni cambia la autenticación."
+
+msgid "Official MCP Adapter is active."
+msgstr "El MCP Adapter oficial está activo."
+
+msgid ""
+"Official MCP Adapter is not active. Install and activate it to configure "
+"discovery."
+msgstr ""
+"El MCP Adapter oficial no está activo. Instálelo y actívelo para configurar "
+"el descubrimiento."
+
+msgid "Discovery enabled. Run checks to verify public availability."
+msgstr ""
+"Descubrimiento habilitado. Ejecute las comprobaciones para verificar la "
+"disponibilidad pública."
+
+msgid "Discovery disabled or the selected HTTP server is unavailable."
+msgstr ""
+"Descubrimiento deshabilitado o servidor HTTP seleccionado no disponible."
+
+msgid "Published HTTP server"
+msgstr "Servidor HTTP publicado"
+
+msgid "Enable MCP Server Discovery"
+msgstr "Habilitar descubrimiento del servidor MCP"
+
+msgid "No compatible HTTP server is published by the official MCP Adapter."
+msgstr "El MCP Adapter oficial no publica ningún servidor HTTP compatible."
+
+msgid "Disable MCP Server Discovery"
+msgstr "Deshabilitar descubrimiento del servidor MCP"
+
+msgid ""
+"The homepage could not be checked. A timeout does not prove that Link "
+"headers are missing."
+msgstr ""
+"No se pudo comprobar la página de inicio. Un tiempo de espera agotado no "
+"demuestra que falten cabeceras Link."
+
+msgid "The homepage advertises the enabled, verified discovery resources."
+msgstr ""
+"La página de inicio anuncia los recursos de descubrimiento habilitados y "
+"verificados."
+
+msgid ""
+"Enable discovery for a published official MCP Adapter server in the MCP "
+"Server tab."
+msgstr ""
+"Habilite el descubrimiento de un servidor publicado por el MCP Adapter "
+"oficial en la pestaña Servidor MCP."
+
+msgid ""
+"The registered HTTP endpoint requires authentication. Protocol access has "
+"not been verified; no tools were executed."
+msgstr ""
+"El endpoint HTTP registrado requiere autenticación. No se ha verificado el "
+"acceso al protocolo ni se han ejecutado herramientas."
+
+msgid ""
+"The HTTP server is registered. Discovery does not verify authenticated "
+"protocol operations or execute tools."
+msgstr ""
+"El servidor HTTP está registrado. El descubrimiento no verifica operaciones "
+"autenticadas del protocolo ni ejecuta herramientas."
+
+msgid "MCP Server Discovery is disabled or unavailable."
+msgstr ""
+"El descubrimiento del servidor MCP está deshabilitado o no está disponible."
+
+msgid "The public Server Card matches the selected MCP Adapter HTTP server."
+msgstr ""
+"La Server Card pública corresponde al servidor HTTP de MCP Adapter "
+"seleccionado."
+
+msgid ""
+"The public Server Card could not be verified or does not match the selected "
+"server."
+msgstr ""
+"No se pudo verificar la Server Card pública o no corresponde al servidor "
+"seleccionado."
+
+msgid "Search for Agents"
+msgstr "Búsqueda para agentes"
+
+msgid "Search for Agents is enabled with Markdown."
+msgstr "La búsqueda para agentes se habilita junto con Markdown."
+
+msgid "The public search endpoint returns recognizable Markdown results."
+msgstr ""
+"El endpoint público de búsqueda devuelve resultados Markdown reconocibles."
+
+msgid ""
+"The public search endpoint could not be verified as Markdown search results."
+msgstr ""
+"No se pudo verificar que el endpoint público de búsqueda devuelva resultados"
+" Markdown."
+
+msgid "Search discovery metadata"
+msgstr "Metadatos de descubrimiento de búsqueda"
+
+msgid "HTML advertises the search endpoint and usage instructions."
+msgstr "El HTML anuncia el endpoint de búsqueda y sus instrucciones de uso."
+
+msgid ""
+"Search metadata is missing or could not be verified. Refresh the homepage "
+"cache and run checks again."
+msgstr ""
+"Los metadatos de búsqueda faltan o no pudieron verificarse. Actualice la "
+"caché de la página de inicio y repita las comprobaciones."
+
+msgid ""
+"File cache available. HTML page caches and transient cleanup are "
+"independent."
+msgstr ""
+"Caché de archivos disponible. La caché HTML y la limpieza de transients son "
+"independientes."
+
+msgid "File cache is not writable. Markdown is generated without persistence."
+msgstr ""
+"No se puede escribir en la caché de archivos. Markdown se genera sin "
+"persistencia."
+
+msgid ""
+"Search for Agents is enabled with Markdown. It searches eligible public "
+"content using WordPress keyword search."
+msgstr ""
+"La búsqueda para agentes se habilita con Markdown. Busca contenido público "
+"elegible mediante la búsqueda por palabras clave de WordPress."
+
+msgid ""
+"Markdown cache invalidated. Documents regenerate on their next Markdown "
+"request."
+msgstr ""
+"Caché Markdown invalidada. Los documentos se regenerarán en su próxima "
+"solicitud Markdown."
+
+msgid "Configure discovery in the MCP Server tab and run checks."
+msgstr ""
+"Configure el descubrimiento en la pestaña Servidor MCP y ejecute las "
+"comprobaciones."
+
+msgid "Enabled with Markdown. Run checks to verify the endpoint."
+msgstr ""
+"Habilitado con Markdown. Ejecute las comprobaciones para verificar el "
+"endpoint."
+
+msgid ""
+"Use a public HTTPS endpoint without credentials, query parameters or "
+"fragments. Same-site HTTP is allowed for local development."
+msgstr ""
+"Use un endpoint HTTPS público sin credenciales, parámetros de consulta ni "
+"fragmentos. Se permite HTTP del mismo sitio para desarrollo local."
+
+msgid "Provide a server name and an exact version, without HTML."
+msgstr "Indique un nombre de servidor y una versión exacta, sin HTML."
+
+msgid "Use an exact server version, not a version range."
+msgstr "Use una versión exacta del servidor, no un rango de versiones."
+
+msgid ""
+"Publish connection details so agents can find your existing MCP server. This"
+" does not create a server or change its permissions."
+msgstr ""
+"Publique los datos de conexión para que los agentes encuentren su servidor "
+"MCP existente. Esto no crea un servidor ni cambia sus permisos."
+
+msgid "Discovery status"
+msgstr "Estado del descubrimiento"
+
+msgid "Selected server unavailable"
+msgstr "Servidor seleccionado no disponible"
+
+msgid "View public Server Card"
+msgstr "Ver Server Card pública"
+
+msgid ""
+"No Server Card is published. Configure a server below, then enable "
+"discovery."
+msgstr ""
+"No se publica ninguna Server Card. Configure un servidor abajo y habilite el"
+" descubrimiento."
+
+msgid "Server configuration"
+msgstr "Configuración del servidor"
+
+msgid "Official Adapter not detected. You can still use a custom endpoint."
+msgstr ""
+"No se detectó el Adapter oficial. También puede usar un endpoint "
+"personalizado."
+
+msgid "Server source"
+msgstr "Origen del servidor"
+
+msgid "Custom MCP endpoint"
+msgstr "Endpoint MCP personalizado"
+
+msgid "Public endpoint URL"
+msgstr "URL pública del endpoint"
+
+msgid "Server name"
+msgstr "Nombre del servidor"
+
+msgid "Exact server version"
+msgstr "Versión exacta del servidor"
+
+msgid ""
+"Streamable HTTP only. Use a public HTTPS URL, without tokens, credentials or"
+" query parameters. Authentication stays on your server; clients supply their"
+" own credentials."
+msgstr ""
+"Solo Streamable HTTP. Use una URL HTTPS pública, sin tokens, credenciales ni"
+" parámetros de consulta. La autenticación permanece en su servidor; cada "
+"cliente proporciona sus credenciales."
+
+msgid ""
+"Connection metadata is public. Saving does not contact the endpoint or "
+"verify MCP compatibility."
+msgstr ""
+"Los metadatos de conexión son públicos. Guardar no contacta el endpoint ni "
+"verifica la compatibilidad MCP."
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid "Validate discovery"
+msgstr "Validar descubrimiento"
+
+msgid ""
+"Run checks after saving. A valid public card does not prove authenticated "
+"protocol access. No MCP tools are executed."
+msgstr ""
+"Ejecute las comprobaciones después de guardar. Una card pública válida no "
+"demuestra acceso autenticado al protocolo. No se ejecutan herramientas MCP."
+
+msgid ""
+"Uses the current MCP Server Card v1 schema. Older scanner guidance requests "
+"serverInfo and static capabilities; capabilities are negotiated at runtime "
+"and are not advertised here."
+msgstr ""
+"Usa el esquema MCP Server Card v1 actual. Las guías antiguas del scanner "
+"solicitan serverInfo y capacidades estáticas; las capacidades se negocian en"
+" ejecución y no se anuncian aquí."
+
+msgid ""
+"Select an official Adapter server or a custom endpoint in the MCP Server "
+"tab."
+msgstr ""
+"Seleccione un servidor del Adapter oficial o un endpoint personalizado en la"
+" pestaña Servidor MCP."
+
+msgid ""
+"Custom endpoint declared by the administrator. Protocol and authentication "
+"are not verified; no outbound request or tool execution was performed."
+msgstr ""
+"Endpoint personalizado declarado por el administrador. No se verifican el "
+"protocolo ni la autenticación; no se realizaron solicitudes externas ni se "
+"ejecutaron herramientas."
+
+msgid "The public Server Card matches the configured MCP endpoint."
+msgstr "La Server Card pública corresponde al endpoint MCP configurado."
+
+msgid "Choose your server"
+msgstr "Elija su servidor"
+
+msgid "Enable discovery"
+msgstr "Habilitar descubrimiento"
+
+msgid "Agents discover this connection URL through your public Server Card."
+msgstr ""
+"Los agentes encuentran esta URL de conexión a través de su Server Card "
+"pública."
+
+msgid ""
+"Disabling removes this plugin's public card, not your MCP server. Your "
+"custom endpoint details are kept for reuse."
+msgstr ""
+"Al deshabilitar se retira la card pública de este plugin, no su servidor "
+"MCP. Los datos del endpoint personalizado se conservan para reutilizarlos."
+
+msgid ""
+"Choose a detected Adapter server, or select Custom MCP endpoint to connect a"
+" server you already operate."
+msgstr ""
+"Elija un servidor detectado por el Adapter o seleccione Endpoint MCP "
+"personalizado para usar un servidor que ya administra."
+
+msgid "Automatic configuration"
+msgstr "Configuración automática"
+
+msgid ""
+"The Adapter supplies the URL, name and version automatically. No custom "
+"fields are needed. Save your selection, then run checks."
+msgstr ""
+"El Adapter proporciona automáticamente la URL, el nombre y la versión. No "
+"necesita completar campos personalizados. Guarde la selección y ejecute las "
+"comprobaciones."
+
+msgid "Your server details"
+msgstr "Datos de su servidor"
+
+msgid ""
+"Paste the Streamable HTTP connection URL supplied by your server, not its "
+"homepage or Server Card URL."
+msgstr ""
+"Pegue la URL de conexión Streamable HTTP proporcionada por su servidor, no "
+"la URL de su página de inicio ni de su Server Card."
+
+msgid ""
+"Use the name reported by your MCP server. Agents see this name in the public"
+" card."
+msgstr ""
+"Use el nombre que informa su servidor MCP. Los agentes verán este nombre en "
+"la card pública."
+
+msgid ""
+"Use the version reported by your server, for example 1.2.3. This is not the "
+"MCP protocol version."
+msgstr ""
+"Use la versión que informa su servidor, por ejemplo 1.2.3. No es la versión "
+"del protocolo MCP."
+
+msgid "What should I expect?"
+msgstr "¿Qué resultado debería esperar?"
+
+msgid ""
+"The Server Card check confirms that your public JSON matches the saved "
+"configuration. Protocol access can remain unverified when authentication is "
+"required or the endpoint is custom; this is separate from card publication."
+msgstr ""
+"La comprobación de Server Card confirma que el JSON público corresponde a la"
+" configuración guardada. El acceso al protocolo puede quedar sin verificar "
+"si requiere autenticación o si el endpoint es personalizado; esto es "
+"independiente de la publicación de la card."
+
+msgid ""
+"No current MCP results. Enable discovery and run checks to validate the "
+"saved configuration."
+msgstr ""
+"No hay resultados MCP actuales. Habilite el descubrimiento y ejecute las "
+"comprobaciones para validar la configuración guardada."
+
+msgid "Passed"
+msgstr "Correcto"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Not verified"
+msgstr "Sin verificar"
+
+msgid "Connect your AI client"
+msgstr "Conecte su cliente de IA"
+
+msgid "Create an Application Password"
+msgstr "Crear una contraseña de aplicación"
+
+msgid "Add your site to your AI client"
+msgstr "Agregar su sitio al cliente de IA"
+
+msgid "Test the connection"
+msgstr "Probar la conexión"
+
+msgid ""
+"Follow the official MCP Adapter documentation for requirements, "
+"authentication and instructions for your client."
+msgstr ""
+"Siga la documentación oficial de MCP Adapter para consultar los requisitos, "
+"la autenticación y las instrucciones para su cliente."
+
+msgid "MCP Adapter: connection guide for site owners"
+msgstr "MCP Adapter: guía de conexión para propietarios de sitios"
+
+msgid ""
+"To connect your AI client, follow your MCP provider's instructions for "
+"setup, authentication and connection testing. This plugin only publishes "
+"discovery metadata."
+msgstr ""
+"Para conectar su cliente de IA, siga las instrucciones de su proveedor MCP "
+"sobre configuración, autenticación y pruebas de conexión. Este plugin solo "
+"publica metadatos de descubrimiento."

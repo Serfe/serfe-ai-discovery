@@ -72,7 +72,9 @@ final class Plugin {
 		Discovery_Files::register_hooks();
 		$this->markdown_cache->register_hooks();
 		Cache_Integrations::register_hooks();
-		Cache_Integrations::sync_rocket_config();
+		add_action( 'admin_init', array( Cache_Integrations::class, 'sync_rocket_config' ), 30 );
+		( new Agent_Search() )->register_hooks();
+		( new MCP_Discovery() )->register_hooks();
 		add_filter( 'plugin_action_links_' . plugin_basename( SERFE_AI_DISCOVERY_PATH . 'serfe-ai-discovery.php' ), array( $this, 'plugin_action_links' ) );
 		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
 	}

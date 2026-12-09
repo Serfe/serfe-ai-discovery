@@ -300,3 +300,54 @@
 	outline: 2px solid #fff;
 	outline-offset: 2px;
 }
+.serfe-mcp {
+	--serfe-mcp-accent: #1d5c88;
+	max-width: 1040px;
+}
+.serfe-mcp-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 32px;
+	list-style-position: inside;
+	margin: 24px 0;
+	padding: 16px 20px;
+	background: #e8eff5;
+	border-radius: 6px;
+	color: #184466;
+	font-weight: 600;
+}
+.serfe-mcp-panel {
+	background: #fff;
+	border: 1px solid #d5dce2;
+	border-radius: 8px;
+	margin: 20px 0;
+	padding: 8px 28px 24px;
+	box-shadow: 0 2px 6px rgba(25, 50, 70, .04);
+}
+.serfe-mcp-panel h3 { font-size: 17px; padding-bottom: 14px; border-bottom: 1px solid #e8edf1; }
+.serfe-mcp-panel label { display: block; margin-bottom: 6px; font-weight: 600; }
+.serfe-mcp-panel select, .serfe-mcp-panel input:not([type="hidden"]):not([type="submit"]) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 640px;
+	min-height: 40px;
+}
+.serfe-mcp-panel .description { max-width: 76ch; line-height: 1.6; margin: 8px 0 12px; }
+.serfe-mcp-panel .submit { margin-bottom: 0; padding-bottom: 0; }
+.serfe-mcp-status { display: inline-block; padding: 5px 12px; border-radius: 20px; }
+.serfe-mcp-status.is-enabled { color: #165c36; background: #e5f3e9; }
+.serfe-mcp-status.is-disabled { color: #664b12; background: #fff2d6; }
+.serfe-mcp-endpoint { background: #f4f7fa; border: 1px solid #e1e7ed; padding: 12px; border-radius: 4px; overflow-wrap: anywhere; }
+.serfe-mcp-endpoint code { background: transparent; padding: 0; }
+.serfe-mcp-hint { background: #f0f6fa; border-left: 3px solid var(--serfe-mcp-accent); padding: 14px 18px; margin: 18px 0; max-width: 76ch; }
+.serfe-mcp-hint p { margin: 6px 0 0; }
+.serfe-mcp-custom { border-top: 1px solid #e1e7ed; margin-top: 20px; padding-top: 4px; }
+.serfe-mcp-field { margin: 18px 0; }
+.serfe-mcp-result { border-top: 1px solid #e1e7ed; margin-top: 16px; padding-top: 16px; }
+.serfe-mcp [hidden] { display: none !important; }
+@media (max-width: 600px) {
+	.serfe-mcp-panel { padding: 8px 16px 20px; }
+	.serfe-mcp-steps { display: block; }
+	.serfe-mcp-steps li + li { margin-top: 10px; }
+}

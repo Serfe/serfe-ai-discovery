@@ -31,6 +31,7 @@ final class Settings {
 		}
 		check_admin_referer( 'serfe_ai_discovery_markdown_cache' );
 		Markdown_Cache::invalidate( 'manual' );
+		( new Markdown_Cache() )->cleanup();
 		wp_safe_redirect(
 			add_query_arg(
 				array(
@@ -353,6 +354,7 @@ final class Settings {
 			'overview'    => __( 'Overview', 'serfe-ai-discovery' ),
 			'markdown'    => __( 'Markdown', 'serfe-ai-discovery' ),
 			'api-catalog' => __( 'API Catalog', 'serfe-ai-discovery' ),
+			'mcp-server'  => __( 'MCP Server', 'serfe-ai-discovery' ),
 			'robots'      => __( 'Robots.txt', 'serfe-ai-discovery' ),
 			'llms'        => __( 'AI Files (llms.txt)', 'serfe-ai-discovery' ),
 			'discovery'   => __( 'Discovery Checks', 'serfe-ai-discovery' ),
@@ -376,6 +378,9 @@ final class Settings {
 		}
 		echo '<span class="serfe-settings-tabs__indicator" aria-hidden="true"></span></nav>';
 		switch ( $tab ) {
+			case 'mcp-server':
+				( new MCP_Discovery() )->render_page();
+				break;
 			case 'markdown':
 				$this->render_markdown_guidance();
 				echo '<form action="options.php" method="post">';
@@ -415,8 +420,8 @@ final class Settings {
 		if ( 'toplevel_page_' . self::PAGE !== $hook_suffix ) {
 			return;
 		}
-		wp_enqueue_style( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.css', array(), SERFE_AI_DISCOVERY_VERSION );
-		wp_enqueue_script( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.js', array( 'jquery' ), SERFE_AI_DISCOVERY_VERSION, true );
+		wp_enqueue_style( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.css', array(), SERFE_AI_DISCOVERY_VERSION . '.' . filemtime( SERFE_AI_DISCOVERY_PATH . 'assets/admin-settings.css' ) );
+		wp_enqueue_script( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.js', array( 'jquery' ), SERFE_AI_DISCOVERY_VERSION . '.' . filemtime( SERFE_AI_DISCOVERY_PATH . 'assets/admin-settings.js' ), true );
 		wp_localize_script(
 			'serfe-ai-discovery-settings',
 			'serfeAiDiscoveryMarkdownToggle',
@@ -522,9 +527,15 @@ final class Settings {
 		$state = Markdown_Cache::state();
 		echo '<div style="margin-top: 24px; padding: 16px; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; max-width: 1000px;">';
 		echo '<h3 style="margin-top: 0;">' . esc_html__( 'Markdown Cache Management', 'serfe-ai-discovery' ) . '</h3>';
+		printf( '<p><code>%s</code></p>', esc_html( Markdown_Cache::directory() ) );
+		$directory = Markdown_Cache::directory();
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Read-only diagnostic for the local file backend; never requests filesystem credentials.
+		$writable = is_dir( $directory ) ? is_writable( $directory ) : is_writable( WP_CONTENT_DIR );
+		echo '<p>' . esc_html( $writable ? __( 'File cache available. HTML page caches and transient cleanup are independent.', 'serfe-ai-discovery' ) : __( 'File cache is not writable. Markdown is generated without persistence.', 'serfe-ai-discovery' ) ) . '</p>';
+		echo '<p>' . esc_html__( 'Search for Agents is enabled with Markdown. It searches eligible public content using WordPress keyword search.', 'serfe-ai-discovery' ) . '</p>';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only confirmation flag after a nonce-protected redirect.
 		if ( isset( $_GET['regenerated'] ) && '1' === $_GET['regenerated'] ) {
-			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Generated Markdown cache has been regenerated.', 'serfe-ai-discovery' ) . '</p></div>';
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Markdown cache invalidated. Documents regenerate on their next Markdown request.', 'serfe-ai-discovery' ) . '</p></div>';
 		}
 		echo '<p>' . esc_html__( 'Generated Markdown is stored on this server and invalidated automatically whenever content is saved or edited.', 'serfe-ai-discovery' ) . '</p>';
 		if ( '' !== $state['invalidated_at'] ) {
@@ -682,7 +693,17 @@ final class Settings {
 			? self::overview_row( __( 'Agentic Commerce', 'serfe-ai-discovery' ), $found[0], $found[1], $found[2], $found[3] )
 			: self::overview_row( __( 'Agentic Commerce', 'serfe-ai-discovery' ), 'na', __( 'Not validated', 'serfe-ai-discovery' ), __( 'Run the local discovery checks for an explicitly registered service.', 'serfe-ai-discovery' ) );
 
-		$rows[] = self::overview_row( __( 'MCP Server Card', 'serfe-ai-discovery' ), 'na', __( 'Not available', 'serfe-ai-discovery' ), __( 'Server Card configuration and publication are not available in this version.', 'serfe-ai-discovery' ) );
+		if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) ) {
+			$enabled = MCP_Discovery::enabled();
+			$found   = self::check_state( isset( $checks['mcp_card'] ) ? $checks['mcp_card'] : null, $checked );
+			$rows[]  = $found ? self::overview_row( __( 'MCP Server Card', 'serfe-ai-discovery' ), $found[0], $found[1], $found[2], $found[3] ) : self::overview_row( __( 'MCP Server Card', 'serfe-ai-discovery' ), $enabled ? 'ok' : 'na', $enabled ? __( 'Enabled', 'serfe-ai-discovery' ) : __( 'Disabled', 'serfe-ai-discovery' ), __( 'Configure discovery in the MCP Server tab and run checks.', 'serfe-ai-discovery' ) );
+		} else {
+			$rows[] = self::overview_row( __( 'MCP Server Card', 'serfe-ai-discovery' ), 'na', __( 'Not available', 'serfe-ai-discovery' ), __( 'Server Card configuration and publication are not available in this version.', 'serfe-ai-discovery' ) );
+		}
+		if ( class_exists( __NAMESPACE__ . '\Agent_Search' ) ) {
+			$found  = self::check_state( isset( $checks['search'] ) ? $checks['search'] : null, $checked );
+			$rows[] = $found ? self::overview_row( __( 'Search for Agents', 'serfe-ai-discovery' ), $found[0], $found[1], $found[2], $found[3] ) : self::overview_row( __( 'Search for Agents', 'serfe-ai-discovery' ), Agent_Search::enabled() ? 'ok' : 'na', Agent_Search::enabled() ? __( 'Enabled', 'serfe-ai-discovery' ) : __( 'Disabled', 'serfe-ai-discovery' ), __( 'Enabled with Markdown. Run checks to verify the endpoint.', 'serfe-ai-discovery' ) );
+		}
 
 		return $rows;
 	}

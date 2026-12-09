@@ -18,11 +18,46 @@ final class Readiness {
 	const CACHE_KEY              = 'serfe_ai_discovery_readiness_v1';
 	const CACHE_TTL              = 300;
 	const LINK_HEADERS_CACHE_KEY = 'serfe_ai_discovery_agent_links_v1';
-	const LINK_HEADERS_CACHE_TTL = 300;
+	const LINK_HEADERS_CACHE_TTL = 86400;
+	const LINK_HEADERS_OPTION    = 'serfe_ai_discovery_verified_links';
 
 	/** Register the diagnostic refresh action on the plugin settings screen. */
 	public function register_hooks() {
 		add_action( 'admin_post_serfe_ai_discovery_readiness_refresh', array( $this, 'refresh' ) );
+		add_action( 'serfe_ai_discovery_links_refresh', array( $this, 'refresh_links' ) );
+		add_action( 'admin_init', array( $this, 'schedule_links' ) );
+	}
+
+	/** Scheduling and verification never happen in the public HTML boot path. */
+	public function schedule_links() {
+		if ( ! wp_next_scheduled( 'serfe_ai_discovery_links_refresh' ) ) {
+			wp_schedule_event( time() + 3600, 'daily', 'serfe_ai_discovery_links_refresh' );
+		}
+	}
+
+	/** Reverify only resources that an administrator previously asked us to discover. */
+	public function refresh_links() {
+		if ( ! get_option( self::LINK_HEADERS_OPTION, false ) ) {
+			return;
+		}
+		$this->store_links( $this->check_llms(), $this->check_sitemap() );
+	}
+
+	/** Persist discovery separately from disposable diagnostic transients. */
+	private function store_links( $llms, $sitemap ) {
+		$links = self::agent_discovery_links_from_checks( $llms, $sitemap );
+		set_transient( self::LINK_HEADERS_CACHE_KEY, $links, self::LINK_HEADERS_CACHE_TTL );
+		update_option(
+			self::LINK_HEADERS_OPTION,
+			array(
+				'links'      => $links,
+				'expires_at' => time() + 7 * DAY_IN_SECONDS,
+			),
+			false
+		);
+		if ( class_exists( __NAMESPACE__ . '\Cache_Integrations' ) ) {
+			Cache_Integrations::sync_rocket_config();
+		}
 	}
 
 	/** Remove the local result cache, then return to the panel. */
@@ -44,7 +79,7 @@ final class Readiness {
 		$this->inspect( true );
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by check_admin_referer() above.
 		$return_tab = isset( $_POST['return_tab'] ) && is_string( $_POST['return_tab'] ) ? sanitize_key( wp_unslash( $_POST['return_tab'] ) ) : 'discovery';
-		$return_tab = in_array( $return_tab, array( 'overview', 'discovery' ), true ) ? $return_tab : 'discovery';
+		$return_tab = in_array( $return_tab, array( 'overview', 'discovery', 'mcp-server' ), true ) ? $return_tab : 'discovery';
 		$query_args = array(
 			'page'      => Settings::PAGE,
 			'tab'       => $return_tab,
@@ -180,22 +215,23 @@ final class Readiness {
 
 		$llms    = $this->check_llms();
 		$sitemap = $this->check_sitemap();
-		set_transient( self::LINK_HEADERS_CACHE_KEY, self::agent_discovery_links_from_checks( $llms, $sitemap ), self::LINK_HEADERS_CACHE_TTL );
-		if ( class_exists( __NAMESPACE__ . '\Cache_Integrations' ) ) {
-			Cache_Integrations::sync_rocket_config();
-		}
+		$this->store_links( $llms, $sitemap );
 
 		$results = array(
-			'robots'       => $this->check_robots(),
-			'llms'         => $llms,
-			'sitemap'      => $sitemap,
-			'link_headers' => $this->check_agent_link_headers( $llms, $sitemap ),
-			'api_catalog'  => $this->check_api_catalog(),
-			'markdown'     => $this->check_markdown(),
-			'mcp'          => $this->check_mcp(),
-			'oauth'        => $this->check_oauth(),
-			'skills'       => $this->check_skills(),
-			'commerce'     => $this->check_commerce(),
+			'robots'          => $this->check_robots(),
+			'llms'            => $llms,
+			'sitemap'         => $sitemap,
+			'link_headers'    => $this->check_agent_link_headers( $llms, $sitemap ),
+			'api_catalog'     => $this->check_api_catalog(),
+			'markdown'        => $this->check_markdown(),
+			'mcp'             => $this->check_mcp(),
+			'mcp_card'        => $this->check_mcp_card(),
+			'search'          => $this->check_search(),
+			'search_html'     => $this->check_search_html(),
+			'search_markdown' => $this->check_search_markdown(),
+			'oauth'           => $this->check_oauth(),
+			'skills'          => $this->check_skills(),
+			'commerce'        => $this->check_commerce(),
 		);
 		// A stable id lets other screens match a check without depending on its translated label.
 		foreach ( $results as $id => $result ) {
@@ -230,19 +266,14 @@ final class Readiness {
 		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $date->getTimestamp(), $timezone );
 	}
 
-	/** Return cached or newly verified Link header resources for public requests. */
+	/** Public requests must never perform synchronous discovery probes on cache miss. */
 	public function agent_discovery_links() {
+		$saved = get_option( self::LINK_HEADERS_OPTION, array() );
+		if ( is_array( $saved ) && isset( $saved['links'], $saved['expires_at'] ) ) {
+			return $saved['expires_at'] > time() && is_array( $saved['links'] ) ? $saved['links'] : array();
+		}
 		$cached = get_transient( self::LINK_HEADERS_CACHE_KEY );
-		if ( is_array( $cached ) ) {
-			return $cached;
-		}
-
-		$links = self::agent_discovery_links_from_checks( $this->check_llms(), $this->check_sitemap() );
-		set_transient( self::LINK_HEADERS_CACHE_KEY, $links, self::LINK_HEADERS_CACHE_TTL );
-		if ( class_exists( __NAMESPACE__ . '\Cache_Integrations' ) ) {
-			Cache_Integrations::sync_rocket_config();
-		}
-		return $links;
+		return is_array( $cached ) ? $cached : array();
 	}
 
 	/**
@@ -323,14 +354,30 @@ final class Readiness {
 	}
 
 	/** @param array<string, string> $llms @param array<string, string> $sitemap @return array<string, string> */
-	private function check_agent_link_headers( $llms, $sitemap ) {
+	private function check_agent_link_headers( $llms, $sitemap, $retry = true ) {
 		$links = self::agent_discovery_links_from_checks( $llms, $sitemap );
+		if ( Settings::api_catalog_enabled() ) {
+			$links[] = array(
+				'url' => home_url( Discovery::API_CATALOG_PATH ),
+				'rel' => 'api-catalog',
+			);
+		}
 		if ( ! empty( $links ) ) {
 			$home_url      = Discovery_Files::root_url( '/' );
 			$home_response = $this->get( $home_url );
+			if ( ! $home_response['ok'] || 200 !== $home_response['code'] ) {
+				return $this->check( 'unknown', __( 'Agent discovery Link headers', 'serfe-ai-discovery' ), __( 'The homepage could not be checked. A timeout does not prove that Link headers are missing.', 'serfe-ai-discovery' ), $home_url );
+			}
 			if ( $home_response['ok'] && 200 === $home_response['code'] ) {
 				foreach ( $links as $link ) {
-					if ( false === stripos( $home_response['link_header'], 'rel="' . $link['rel'] . '"' ) ) {
+					if ( false === strpos( $home_response['link_header'], '<' . $link['url'] . '>' ) || ! preg_match( '/rel\s*=\s*["\']?[^,;]*\b' . preg_quote( $link['rel'], '/' ) . '\b/i', $home_response['link_header'] ) ) {
+						if ( $retry && class_exists( __NAMESPACE__ . '\Cache_Integrations' ) ) {
+							Cache_Integrations::sync_rocket_config();
+							if ( function_exists( 'rocket_clean_home' ) ) {
+								rocket_clean_home();
+							}
+							return $this->check_agent_link_headers( $llms, $sitemap, false );
+						}
 						return $this->check(
 							'unknown',
 							__( 'Agent discovery Link headers', 'serfe-ai-discovery' ),
@@ -342,11 +389,8 @@ final class Readiness {
 			}
 		}
 
-		if ( 2 === count( $links ) ) {
-			return $this->check( 'pass', __( 'Agent discovery Link headers', 'serfe-ai-discovery' ), __( 'Link headers advertise llms.txt and the XML sitemap.', 'serfe-ai-discovery' ) );
-		}
-		if ( $links ) {
-			return $this->check( 'unknown', __( 'Agent discovery Link headers', 'serfe-ai-discovery' ), __( 'Link headers advertise the detected resource. Create the missing llms.txt or XML sitemap to advertise both.', 'serfe-ai-discovery' ) );
+		if ( ! empty( $links ) ) {
+			return $this->check( 'pass', __( 'Agent discovery Link headers', 'serfe-ai-discovery' ), __( 'The homepage advertises the enabled, verified discovery resources.', 'serfe-ai-discovery' ) );
 		}
 		if ( 'unknown' === $llms['status'] || 'unknown' === $sitemap['status'] ) {
 			return $this->check( 'unknown', __( 'Agent discovery Link headers', 'serfe-ai-discovery' ), __( 'The local resources could not be verified. Create llms.txt and an XML sitemap, then run the checks again.', 'serfe-ai-discovery' ) );
@@ -451,8 +495,90 @@ final class Readiness {
 
 	/** @return array<string, string> */
 	private function check_mcp() {
+		if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) ) {
+			$server = MCP_Discovery::selected();
+			if ( ! $server ) {
+				return $this->check( 'na', __( 'MCP server', 'serfe-ai-discovery' ), __( 'Select an official Adapter server or a custom endpoint in the MCP Server tab.', 'serfe-ai-discovery' ) );
+			}
+			if ( 'custom' === $server['id'] ) {
+				return $this->check( 'unknown', __( 'MCP server', 'serfe-ai-discovery' ), __( 'Custom endpoint declared by the administrator. Protocol and authentication are not verified; no outbound request or tool execution was performed.', 'serfe-ai-discovery' ), $server['url'] );
+			}
+			$response  = $this->get( $server['url'] );
+			$protected = in_array( $response['code'], array( 401, 403 ), true );
+			return $this->check( 'unknown', __( 'MCP server', 'serfe-ai-discovery' ), $protected ? __( 'The registered HTTP endpoint requires authentication. Protocol access has not been verified; no tools were executed.', 'serfe-ai-discovery' ) : __( 'The HTTP server is registered. Discovery does not verify authenticated protocol operations or execute tools.', 'serfe-ai-discovery' ), $server['url'] );
+		}
 		$provider = apply_filters( 'serfe_agent_readiness_mcp', null );
 		return $this->check_provider( $provider, __( 'MCP server', 'serfe-ai-discovery' ), __( 'No MCP server is registered with this site.', 'serfe-ai-discovery' ) );
+	}
+
+	/** Verify the public card without connecting a privileged MCP client. */
+	private function check_mcp_card() {
+		$label  = __( 'MCP Server Card', 'serfe-ai-discovery' );
+		$server = MCP_Discovery::selected();
+		if ( ! $server ) {
+			return $this->check( 'na', $label, __( 'MCP Server Discovery is disabled or unavailable.', 'serfe-ai-discovery' ) );
+		}
+		$url      = home_url( MCP_Discovery::PATH );
+		$response = $this->get( $url );
+		$card     = json_decode( $response['body'], true );
+		$valid    = $response['ok'] && 200 === $response['code'] && 0 === stripos( $response['content_type'], 'application/json' ) && is_array( $card ) && MCP_Discovery::card( $server ) === $card;
+		return $this->check( $valid ? 'pass' : 'unknown', $label, $valid ? __( 'The public Server Card matches the configured MCP endpoint.', 'serfe-ai-discovery' ) : __( 'The public Server Card could not be verified or does not match the selected server.', 'serfe-ai-discovery' ), $url );
+	}
+
+	/** Validate the endpoint independently from its advertisements. */
+	private function check_search() {
+		$label = __( 'Search for Agents', 'serfe-ai-discovery' );
+		if ( ! Agent_Search::enabled() ) {
+			return $this->check( 'na', $label, __( 'Search for Agents is enabled with Markdown.', 'serfe-ai-discovery' ) );
+		}
+		$url      = add_query_arg( 'q', 'discovery', home_url( Agent_Search::PATH ) );
+		$response = $this->get( $url );
+		$valid    = $response['ok'] && 200 === $response['code'] && 0 === stripos( $response['content_type'], 'text/markdown' ) && 0 === strpos( $response['body'], '# Search results for:' );
+		return $this->check( $valid ? 'pass' : 'unknown', $label, $valid ? __( 'The public search endpoint returns recognizable Markdown results.', 'serfe-ai-discovery' ) : __( 'The public search endpoint could not be verified as Markdown search results.', 'serfe-ai-discovery' ), $url );
+	}
+
+	/** Inspect all advertised HTML fields without executing a search on normal visits. */
+	private function check_search_html() {
+		$label = __( 'Search discovery metadata', 'serfe-ai-discovery' );
+		if ( ! Agent_Search::enabled() ) {
+			return $this->check( 'na', $label, __( 'Search for Agents is enabled with Markdown.', 'serfe-ai-discovery' ) );
+		}
+		$url      = home_url( '/' );
+		$response = $this->get( $url );
+		$valid    = $response['ok'] && 200 === $response['code'];
+		foreach ( Agent_Search::metadata() as $name => $value ) {
+			$valid = $valid && false !== strpos( html_entity_decode( $response['body'], ENT_QUOTES, 'UTF-8' ), 'name="agent:' . $name . '" content="' . $value . '"' );
+		}
+		return $this->check( $valid ? 'pass' : 'unknown', $label, $valid ? __( 'HTML advertises the search endpoint and usage instructions.', 'serfe-ai-discovery' ) : __( 'Search metadata is missing or could not be verified. Refresh the homepage cache and run checks again.', 'serfe-ai-discovery' ), $url );
+	}
+
+	/** Verify front matter separately from HTML and endpoint availability. */
+	private function check_search_markdown() {
+		$label = __( 'Search discovery metadata', 'serfe-ai-discovery' );
+		if ( ! Agent_Search::enabled() ) {
+			return $this->check( 'na', $label, __( 'Search for Agents is enabled with Markdown.', 'serfe-ai-discovery' ) );
+		}
+		$policy = new Discovery( new Product_Generator() );
+		$posts  = get_posts(
+			array(
+				'post_type'      => Settings::supported_post_types(),
+				'post_status'    => 'publish',
+				'posts_per_page' => 10,
+			)
+		);
+		foreach ( $posts as $post ) {
+			if ( ! $policy->post_is_eligible( $post ) ) {
+				continue;
+			}
+			$url      = Discovery::markdown_url( get_permalink( $post ) );
+			$response = $this->get( $url );
+			$valid    = $response['ok'] && 200 === $response['code'] && 0 === stripos( $response['content_type'], 'text/markdown' ) && 0 === strpos( $response['body'], "---\nagent:\n" );
+			foreach ( Agent_Search::metadata() as $name => $value ) {
+				$valid = $valid && false !== strpos( $response['body'], '  ' . $name . ': ' . wp_json_encode( $value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
+			}
+			return $this->check( $valid ? 'pass' : 'unknown', $label, $valid ? __( 'HTML advertises the search endpoint and usage instructions.', 'serfe-ai-discovery' ) : __( 'Search metadata is missing or could not be verified. Refresh the homepage cache and run checks again.', 'serfe-ai-discovery' ), $url );
+		}
+		return $this->check( 'na', $label, __( 'The plugin is active, but there is no published page or post to probe.', 'serfe-ai-discovery' ) );
 	}
 
 	/** @return array<string, string> */

@@ -84,3 +84,20 @@
 		} );
 	} );
 }( jQuery ) );
+document.addEventListener('DOMContentLoaded', function () {
+    var source = document.getElementById('serfe-mcp-server');
+    var fields = document.getElementById('serfe-mcp-custom');
+    var official = document.getElementById('serfe-mcp-official');
+    if (!source || !fields) { return; }
+    function updateMcpSource() {
+        var custom = source.value === 'custom';
+        fields.hidden = !custom;
+        if (official) { official.hidden = custom; }
+        fields.querySelectorAll('input').forEach(function (input) {
+            input.disabled = !custom;
+            input.required = custom;
+        });
+    }
+    source.addEventListener('change', updateMcpSource);
+    updateMcpSource();
+});
