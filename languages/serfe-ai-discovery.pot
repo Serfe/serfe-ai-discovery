@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T21:06:33+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:49:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: serfe-ai-discovery\n"
@@ -524,6 +524,15 @@ msgstr ""
 msgid "The public response does not match the current virtual file, or it could not be reached."
 msgstr ""
 
+msgid "Use a public HTTPS endpoint without credentials, query parameters or fragments. Same-site HTTP is allowed for local development."
+msgstr ""
+
+msgid "Provide a server name and an exact version, without HTML."
+msgstr ""
+
+msgid "Use an exact server version, not a version range."
+msgstr ""
+
 msgid "You are not allowed to manage MCP discovery."
 msgstr ""
 
@@ -533,37 +542,151 @@ msgstr ""
 msgid "MCP Server"
 msgstr ""
 
-msgid "Discovery publishes connection metadata only. It does not activate servers, expose tools or change authentication."
+msgid "Publish connection details so agents can find your existing MCP server. This does not create a server or change its permissions."
 msgstr ""
 
-msgid "Official MCP Adapter is active."
+msgid "Choose your server"
 msgstr ""
 
-msgid "Official MCP Adapter is not active. Install and activate it to configure discovery."
+msgid "Enable discovery"
 msgstr ""
 
-msgid "Discovery enabled. Run checks to verify public availability."
+msgid "Run checks"
 msgstr ""
 
-msgid "Discovery disabled or the selected HTTP server is unavailable."
+msgid "Discovery status"
 msgstr ""
 
-msgid "Published HTTP server"
+msgid "Enabled"
 msgstr ""
 
-msgid "Enable MCP Server Discovery"
+msgid "Selected server unavailable"
 msgstr ""
 
-msgid "No compatible HTTP server is published by the official MCP Adapter."
+msgid "Disabled"
+msgstr ""
+
+msgid "Agents discover this connection URL through your public Server Card."
+msgstr ""
+
+msgid "View public Server Card"
+msgstr ""
+
+msgid "No Server Card is published. Configure a server below, then enable discovery."
+msgstr ""
+
+msgid "Disabling removes this plugin's public card, not your MCP server. Your custom endpoint details are kept for reuse."
 msgstr ""
 
 msgid "Disable MCP Server Discovery"
 msgstr ""
 
-msgid "MCP Server Card"
+msgid "Server configuration"
 msgstr ""
 
-msgid "Run checks"
+msgid "Official MCP Adapter is active."
+msgstr ""
+
+msgid "Official Adapter not detected. You can still use a custom endpoint."
+msgstr ""
+
+msgid "Server source"
+msgstr ""
+
+msgid "Choose a detected Adapter server, or select Custom MCP endpoint to connect a server you already operate."
+msgstr ""
+
+msgid "Custom MCP endpoint"
+msgstr ""
+
+msgid "Automatic configuration"
+msgstr ""
+
+msgid "The Adapter supplies the URL, name and version automatically. No custom fields are needed. Save your selection, then run checks."
+msgstr ""
+
+msgid "Connect your AI client"
+msgstr ""
+
+msgid "Create an Application Password"
+msgstr ""
+
+msgid "Add your site to your AI client"
+msgstr ""
+
+msgid "Test the connection"
+msgstr ""
+
+msgid "Follow the official MCP Adapter documentation for requirements, authentication and instructions for your client."
+msgstr ""
+
+msgid "MCP Adapter: connection guide for site owners"
+msgstr ""
+
+msgid "Your server details"
+msgstr ""
+
+msgid "To connect your AI client, follow your MCP provider's instructions for setup, authentication and connection testing. This plugin only publishes discovery metadata."
+msgstr ""
+
+msgid "Paste the Streamable HTTP connection URL supplied by your server, not its homepage or Server Card URL."
+msgstr ""
+
+msgid "Use the name reported by your MCP server. Agents see this name in the public card."
+msgstr ""
+
+msgid "Use the version reported by your server, for example 1.2.3. This is not the MCP protocol version."
+msgstr ""
+
+msgid "Public endpoint URL"
+msgstr ""
+
+msgid "Server name"
+msgstr ""
+
+msgid "Exact server version"
+msgstr ""
+
+msgid "Streamable HTTP only. Use a public HTTPS URL, without tokens, credentials or query parameters. Authentication stays on your server; clients supply their own credentials."
+msgstr ""
+
+msgid "Connection metadata is public. Saving does not contact the endpoint or verify MCP compatibility."
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Enable MCP Server Discovery"
+msgstr ""
+
+msgid "Validate discovery"
+msgstr ""
+
+msgid "Run checks after saving. A valid public card does not prove authenticated protocol access. No MCP tools are executed."
+msgstr ""
+
+msgid "What should I expect?"
+msgstr ""
+
+msgid "The Server Card check confirms that your public JSON matches the saved configuration. Protocol access can remain unverified when authentication is required or the endpoint is custom; this is separate from card publication."
+msgstr ""
+
+msgid "No current MCP results. Enable discovery and run checks to validate the saved configuration."
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Not verified"
+msgstr ""
+
+msgid "Not applicable"
+msgstr ""
+
+msgid "Uses the current MCP Server Card v1 schema. Older scanner guidance requests serverInfo and static capabilities; capabilities are negotiated at runtime and are not advertised here."
 msgstr ""
 
 msgid "Settings"
@@ -759,7 +882,10 @@ msgstr ""
 msgid "MCP server"
 msgstr ""
 
-msgid "Enable discovery for a published official MCP Adapter server in the MCP Server tab."
+msgid "Select an official Adapter server or a custom endpoint in the MCP Server tab."
+msgstr ""
+
+msgid "Custom endpoint declared by the administrator. Protocol and authentication are not verified; no outbound request or tool execution was performed."
 msgstr ""
 
 msgid "The registered HTTP endpoint requires authentication. Protocol access has not been verified; no tools were executed."
@@ -771,10 +897,13 @@ msgstr ""
 msgid "No MCP server is registered with this site."
 msgstr ""
 
+msgid "MCP Server Card"
+msgstr ""
+
 msgid "MCP Server Discovery is disabled or unavailable."
 msgstr ""
 
-msgid "The public Server Card matches the selected MCP Adapter HTTP server."
+msgid "The public Server Card matches the configured MCP endpoint."
 msgstr ""
 
 msgid "The public Server Card could not be verified or does not match the selected server."
@@ -871,9 +1000,6 @@ msgstr ""
 msgid "Could not verify"
 msgstr ""
 
-msgid "Not applicable"
-msgstr ""
-
 msgid "No valid Agent Skills index was found."
 msgstr ""
 
@@ -920,12 +1046,6 @@ msgid "Disable Markdown support"
 msgstr ""
 
 msgid "Enable Markdown support"
-msgstr ""
-
-msgid "Enabled"
-msgstr ""
-
-msgid "Disabled"
 msgstr ""
 
 msgid "Enables Markdown negotiation for all public published content (Posts, Pages, Products, Custom Post Types) and public archives."

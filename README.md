@@ -53,8 +53,8 @@ Eligible HTML pages include a link to their Markdown alternative:
 
 ## Requirements
 
-- **WordPress:** 6.2 or later. The integration workflow checks WordPress 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.0, and 7.1, plus blocking checks on WordPress 7.2 RC5 with PHP 8.1 and 8.6. WordPress 7.2 final was not available when 1.1.3 was prepared.
-- **PHP:** 7.4 or higher (tested across PHP 7.4, 8.1, 8.4, 8.5, and 8.6).
+- **WordPress:** 6.2 or later. Supported versions are validated by the blocking integration matrix in the source-checks workflow.
+- **PHP:** 7.4 or higher. The source-checks workflow defines the tested PHP versions.
 
 Optional `llms.txt` and sitemap Link headers use persisted verification state, independent of disposable diagnostic transients. Run Discovery Checks to initialize it. Daily scheduled checks reverify resources; the last verification remains usable for at most seven days on dynamic responses. No public cache miss probes URLs. Administrator checks synchronize supported integrations and retry missing homepage headers once, purging only the WP Rocket homepage when necessary. External caches can retain older headers until refreshed. WP Rocket configuration inspection runs in administration and verification events, not public plugin boot.
 
@@ -78,9 +78,9 @@ HTML pages advertise `agent:endpoint`, `agent:method`, `agent:instructions` and 
 
 ## MCP Server Discovery
 
-The **MCP Server** tab integrates only with the official WordPress MCP Adapter plugin. Administrators explicitly select a registered HTTP server and enable discovery; no server, tool, permission or authentication setting is created or changed. Disabling discovery withdraws our document without disabling the MCP server.
+The **MCP Server** tab supports the official WordPress MCP Adapter and custom Streamable HTTP endpoints. Status, configuration and validation are separate; enable/disable actions alternate with state. Custom endpoints require a public HTTPS URL (same-site HTTP is allowed for development), a name and an exact version. Credentials, query parameters and fragments are rejected to prevent publishing secrets. Authentication remains on the server; no credentials are stored. Saving never contacts the endpoint, and custom protocol compatibility remains unverified. Administrators explicitly select a registered HTTP server and enable discovery; no server, tool, permission or authentication setting is created or changed. Disabling discovery withdraws our document without disabling the MCP server.
 
-The public `/.well-known/mcp/server-card.json` endpoint follows the current [v1 Server Card schema](https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json), with server identity and a `streamable-http` remote. Older scanner guidance describes `serverInfo`, capabilities and an older draft; those claims are intentionally not fabricated. Tools and negotiated capabilities depend on authenticated runtime access and are not part of the current static card schema. The endpoint resolves the selected server against the live Adapter HTTP routes and returns 404 if it is no longer available. Protected endpoints are reported separately from public card verification; checks never execute MCP tools.
+The public `/.well-known/mcp/server-card.json` endpoint follows the current [v1 Server Card schema](https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json), with server identity and a `streamable-http` remote. Older scanner guidance describes `serverInfo`, capabilities and an older draft; those claims are intentionally not fabricated. Tools and negotiated capabilities depend on authenticated runtime access and are not part of the current static card schema. Official selections resolve against live Adapter HTTP routes and return 404 if unavailable. Custom cards contain administrator-declared metadata; disabling the official Adapter does not withdraw custom discovery. Protected endpoints are reported separately from public card verification; checks never execute MCP tools.
 
 ---
 

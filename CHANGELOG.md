@@ -5,6 +5,16 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 ## [Unreleased]
 
 ### Added
+- Custom MCP Streamable HTTP endpoints alongside official Adapter detection, without storing authentication secrets or probing external endpoints.
+
+### Changed
+- Separate MCP discovery status, configuration and validation; show activation and deactivation actions according to the current state.
+- Validate stable WordPress 7.2 integration with PHP 8.1 and 8.6 instead of the release candidate.
+
+### Fixed
+- Keep MCP Server Card descriptions within the current v1 schema length limit.
+
+### Added
 - Public keyword search for agents, enabled with Markdown, with HTML and Markdown discovery metadata and dedicated checks.
 - Opt-in MCP Server discovery for published HTTP servers from the official WordPress MCP Adapter, with a dedicated settings tab and public v1 Server Card.
 

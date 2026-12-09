@@ -53,7 +53,7 @@ final class Discovery {
 		if ( headers_sent() || ! is_front_page() ) {
 			return;
 		}
-		if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::available() && get_option( MCP_Discovery::OPTION, '' ) ) {
+		if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::enabled() ) {
 			header( sprintf( 'Link: <%s>; rel="describedby"; type="application/json"', esc_url_raw( home_url( MCP_Discovery::PATH ) ) ), false );
 		}
 		if ( ! Settings::api_catalog_enabled() ) {

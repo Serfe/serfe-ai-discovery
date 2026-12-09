@@ -16,7 +16,7 @@ These guidelines apply to developing, maintaining, and testing **Serfe AI Discov
 
 ## 2. Coding and Security Standards
 
-- **Compatibility:** Target PHP 7.4+ and WordPress 6.2+. The compatibility workflow runs blocking integration checks on WordPress 6.2 through 7.1 and the current WordPress 7.2 release candidate. Set `Tested up to` to 7.2 only after that candidate passes validation, as permitted by WordPress.org. Record the exact candidate tested; do not describe the final release as tested before it is available.
+- **Compatibility:** Target PHP 7.4+ and WordPress 6.2+. The source-checks workflow defines the blocking stable WordPress and PHP integration matrix. Update `Tested up to` only after validating the corresponding release. Record exact versions in test evidence; keep README requirements generic and do not describe a final release as tested based only on a prerelease.
 - **WordPress Coding Standards:** Adhere to `WordPress-Extra` rules defined in `phpcs.xml.dist`.
 - **Capabilities & Nonces:** Guard all administrative actions with `manage_options`, nonces (`check_admin_referer`), and capability checks.
 - **Sanitization & Escaping:** Sanitize all inputs using appropriate WordPress functions (`sanitize_text_field`, `sanitize_key`) and escape all outputs at rendering boundaries (`esc_html`, `esc_url`, `esc_attr`).

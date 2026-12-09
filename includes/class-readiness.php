@@ -498,7 +498,10 @@ final class Readiness {
 		if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) ) {
 			$server = MCP_Discovery::selected();
 			if ( ! $server ) {
-				return $this->check( 'na', __( 'MCP server', 'serfe-ai-discovery' ), __( 'Enable discovery for a published official MCP Adapter server in the MCP Server tab.', 'serfe-ai-discovery' ) );
+				return $this->check( 'na', __( 'MCP server', 'serfe-ai-discovery' ), __( 'Select an official Adapter server or a custom endpoint in the MCP Server tab.', 'serfe-ai-discovery' ) );
+			}
+			if ( 'custom' === $server['id'] ) {
+				return $this->check( 'unknown', __( 'MCP server', 'serfe-ai-discovery' ), __( 'Custom endpoint declared by the administrator. Protocol and authentication are not verified; no outbound request or tool execution was performed.', 'serfe-ai-discovery' ), $server['url'] );
 			}
 			$response  = $this->get( $server['url'] );
 			$protected = in_array( $response['code'], array( 401, 403 ), true );
@@ -519,7 +522,7 @@ final class Readiness {
 		$response = $this->get( $url );
 		$card     = json_decode( $response['body'], true );
 		$valid    = $response['ok'] && 200 === $response['code'] && 0 === stripos( $response['content_type'], 'application/json' ) && is_array( $card ) && MCP_Discovery::card( $server ) === $card;
-		return $this->check( $valid ? 'pass' : 'unknown', $label, $valid ? __( 'The public Server Card matches the selected MCP Adapter HTTP server.', 'serfe-ai-discovery' ) : __( 'The public Server Card could not be verified or does not match the selected server.', 'serfe-ai-discovery' ), $url );
+		return $this->check( $valid ? 'pass' : 'unknown', $label, $valid ? __( 'The public Server Card matches the configured MCP endpoint.', 'serfe-ai-discovery' ) : __( 'The public Server Card could not be verified or does not match the selected server.', 'serfe-ai-discovery' ), $url );
 	}
 
 	/** Validate the endpoint independently from its advertisements. */

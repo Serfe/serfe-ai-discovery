@@ -1676,3 +1676,237 @@ msgstr "Configure a descoberta na aba Servidor MCP e execute as verificações."
 msgid "Enabled with Markdown. Run checks to verify the endpoint."
 msgstr ""
 "Ativado com o Markdown. Execute as verificações para confirmar o endpoint."
+
+msgid ""
+"Use a public HTTPS endpoint without credentials, query parameters or "
+"fragments. Same-site HTTP is allowed for local development."
+msgstr ""
+"Use um endpoint HTTPS público sem credenciais, parâmetros de consulta ou "
+"fragmentos. HTTP do mesmo site é permitido para desenvolvimento local."
+
+msgid "Provide a server name and an exact version, without HTML."
+msgstr "Informe um nome de servidor e uma versão exata, sem HTML."
+
+msgid "Use an exact server version, not a version range."
+msgstr "Use uma versão exata do servidor, não um intervalo de versões."
+
+msgid ""
+"Publish connection details so agents can find your existing MCP server. This"
+" does not create a server or change its permissions."
+msgstr ""
+"Publique os dados de conexão para que os agentes encontrem seu servidor MCP "
+"existente. Isso não cria um servidor nem altera suas permissões."
+
+msgid "Discovery status"
+msgstr "Estado da descoberta"
+
+msgid "Selected server unavailable"
+msgstr "Servidor selecionado indisponível"
+
+msgid "View public Server Card"
+msgstr "Ver Server Card público"
+
+msgid ""
+"No Server Card is published. Configure a server below, then enable "
+"discovery."
+msgstr ""
+"Nenhum Server Card está publicado. Configure um servidor abaixo e ative a "
+"descoberta."
+
+msgid "Server configuration"
+msgstr "Configuração do servidor"
+
+msgid "Official Adapter not detected. You can still use a custom endpoint."
+msgstr ""
+"Adapter oficial não detectado. Você também pode usar um endpoint "
+"personalizado."
+
+msgid "Server source"
+msgstr "Origem do servidor"
+
+msgid "Custom MCP endpoint"
+msgstr "Endpoint MCP personalizado"
+
+msgid "Public endpoint URL"
+msgstr "URL pública do endpoint"
+
+msgid "Server name"
+msgstr "Nome do servidor"
+
+msgid "Exact server version"
+msgstr "Versão exata do servidor"
+
+msgid ""
+"Streamable HTTP only. Use a public HTTPS URL, without tokens, credentials or"
+" query parameters. Authentication stays on your server; clients supply their"
+" own credentials."
+msgstr ""
+"Somente Streamable HTTP. Use uma URL HTTPS pública, sem tokens, credenciais "
+"ou parâmetros de consulta. A autenticação permanece no seu servidor; cada "
+"cliente fornece suas credenciais."
+
+msgid ""
+"Connection metadata is public. Saving does not contact the endpoint or "
+"verify MCP compatibility."
+msgstr ""
+"Os metadados de conexão são públicos. Salvar não contata o endpoint nem "
+"verifica a compatibilidade MCP."
+
+msgid "Save changes"
+msgstr "Salvar alterações"
+
+msgid "Validate discovery"
+msgstr "Validar descoberta"
+
+msgid ""
+"Run checks after saving. A valid public card does not prove authenticated "
+"protocol access. No MCP tools are executed."
+msgstr ""
+"Execute as verificações após salvar. Um card público válido não comprova "
+"acesso autenticado ao protocolo. Nenhuma ferramenta MCP é executada."
+
+msgid ""
+"Uses the current MCP Server Card v1 schema. Older scanner guidance requests "
+"serverInfo and static capabilities; capabilities are negotiated at runtime "
+"and are not advertised here."
+msgstr ""
+"Usa o esquema MCP Server Card v1 atual. Guias antigos do scanner solicitam "
+"serverInfo e capacidades estáticas; as capacidades são negociadas em "
+"execução e não são anunciadas aqui."
+
+msgid ""
+"Select an official Adapter server or a custom endpoint in the MCP Server "
+"tab."
+msgstr ""
+"Selecione um servidor do Adapter oficial ou um endpoint personalizado na aba"
+" Servidor MCP."
+
+msgid ""
+"Custom endpoint declared by the administrator. Protocol and authentication "
+"are not verified; no outbound request or tool execution was performed."
+msgstr ""
+"Endpoint personalizado declarado pelo administrador. O protocolo e a "
+"autenticação não são verificados; nenhuma solicitação externa ou execução de"
+" ferramenta foi realizada."
+
+msgid "The public Server Card matches the configured MCP endpoint."
+msgstr "O Server Card público corresponde ao endpoint MCP configurado."
+
+msgid "Choose your server"
+msgstr "Escolha seu servidor"
+
+msgid "Enable discovery"
+msgstr "Ativar descoberta"
+
+msgid "Agents discover this connection URL through your public Server Card."
+msgstr ""
+"Os agentes encontram esta URL de conexão por meio do seu Server Card "
+"público."
+
+msgid ""
+"Disabling removes this plugin's public card, not your MCP server. Your "
+"custom endpoint details are kept for reuse."
+msgstr ""
+"Desativar remove o card público deste plugin, não o seu servidor MCP. Os "
+"dados do endpoint personalizado são mantidos para reutilização."
+
+msgid ""
+"Choose a detected Adapter server, or select Custom MCP endpoint to connect a"
+" server you already operate."
+msgstr ""
+"Escolha um servidor detectado pelo Adapter ou selecione Endpoint MCP "
+"personalizado para usar um servidor que você já administra."
+
+msgid "Automatic configuration"
+msgstr "Configuração automática"
+
+msgid ""
+"The Adapter supplies the URL, name and version automatically. No custom "
+"fields are needed. Save your selection, then run checks."
+msgstr ""
+"O Adapter fornece automaticamente a URL, o nome e a versão. Não é necessário"
+" preencher campos personalizados. Salve a seleção e execute as verificações."
+
+msgid "Your server details"
+msgstr "Dados do seu servidor"
+
+msgid ""
+"Paste the Streamable HTTP connection URL supplied by your server, not its "
+"homepage or Server Card URL."
+msgstr ""
+"Cole a URL de conexão Streamable HTTP fornecida pelo seu servidor, não a URL"
+" da página inicial nem do Server Card."
+
+msgid ""
+"Use the name reported by your MCP server. Agents see this name in the public"
+" card."
+msgstr ""
+"Use o nome informado pelo seu servidor MCP. Os agentes verão esse nome no "
+"card público."
+
+msgid ""
+"Use the version reported by your server, for example 1.2.3. This is not the "
+"MCP protocol version."
+msgstr ""
+"Use a versão informada pelo seu servidor, por exemplo 1.2.3. Não é a versão "
+"do protocolo MCP."
+
+msgid "What should I expect?"
+msgstr "Qual resultado devo esperar?"
+
+msgid ""
+"The Server Card check confirms that your public JSON matches the saved "
+"configuration. Protocol access can remain unverified when authentication is "
+"required or the endpoint is custom; this is separate from card publication."
+msgstr ""
+"A verificação do Server Card confirma que o JSON público corresponde à "
+"configuração salva. O acesso ao protocolo pode permanecer não verificado "
+"quando exige autenticação ou quando o endpoint é personalizado; isso é "
+"independente da publicação do card."
+
+msgid ""
+"No current MCP results. Enable discovery and run checks to validate the "
+"saved configuration."
+msgstr ""
+"Não há resultados MCP atuais. Ative a descoberta e execute as verificações "
+"para validar a configuração salva."
+
+msgid "Passed"
+msgstr "Aprovado"
+
+msgid "Failed"
+msgstr "Reprovado"
+
+msgid "Not verified"
+msgstr "Não verificado"
+
+msgid "Connect your AI client"
+msgstr "Conecte seu cliente de IA"
+
+msgid "Create an Application Password"
+msgstr "Criar uma senha de aplicativo"
+
+msgid "Add your site to your AI client"
+msgstr "Adicionar seu site ao cliente de IA"
+
+msgid "Test the connection"
+msgstr "Testar a conexão"
+
+msgid ""
+"Follow the official MCP Adapter documentation for requirements, "
+"authentication and instructions for your client."
+msgstr ""
+"Siga a documentação oficial do MCP Adapter para consultar os requisitos, a "
+"autenticação e as instruções para seu cliente."
+
+msgid "MCP Adapter: connection guide for site owners"
+msgstr "MCP Adapter: guia de conexão para proprietários de sites"
+
+msgid ""
+"To connect your AI client, follow your MCP provider's instructions for "
+"setup, authentication and connection testing. This plugin only publishes "
+"discovery metadata."
+msgstr ""
+"Para conectar seu cliente de IA, siga as instruções do seu provedor MCP "
+"sobre configuração, autenticação e testes de conexão. Este plugin publica "
+"apenas metadados de descoberta."

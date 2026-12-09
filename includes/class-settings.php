@@ -420,8 +420,8 @@ final class Settings {
 		if ( 'toplevel_page_' . self::PAGE !== $hook_suffix ) {
 			return;
 		}
-		wp_enqueue_style( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.css', array(), SERFE_AI_DISCOVERY_VERSION );
-		wp_enqueue_script( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.js', array( 'jquery' ), SERFE_AI_DISCOVERY_VERSION, true );
+		wp_enqueue_style( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.css', array(), SERFE_AI_DISCOVERY_VERSION . '.' . filemtime( SERFE_AI_DISCOVERY_PATH . 'assets/admin-settings.css' ) );
+		wp_enqueue_script( 'serfe-ai-discovery-settings', SERFE_AI_DISCOVERY_URL . 'assets/admin-settings.js', array( 'jquery' ), SERFE_AI_DISCOVERY_VERSION . '.' . filemtime( SERFE_AI_DISCOVERY_PATH . 'assets/admin-settings.js' ), true );
 		wp_localize_script(
 			'serfe-ai-discovery-settings',
 			'serfeAiDiscoveryMarkdownToggle',
@@ -694,7 +694,7 @@ final class Settings {
 			: self::overview_row( __( 'Agentic Commerce', 'serfe-ai-discovery' ), 'na', __( 'Not validated', 'serfe-ai-discovery' ), __( 'Run the local discovery checks for an explicitly registered service.', 'serfe-ai-discovery' ) );
 
 		if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) ) {
-			$enabled = MCP_Discovery::available() && get_option( MCP_Discovery::OPTION, '' );
+			$enabled = MCP_Discovery::enabled();
 			$found   = self::check_state( isset( $checks['mcp_card'] ) ? $checks['mcp_card'] : null, $checked );
 			$rows[]  = $found ? self::overview_row( __( 'MCP Server Card', 'serfe-ai-discovery' ), $found[0], $found[1], $found[2], $found[3] ) : self::overview_row( __( 'MCP Server Card', 'serfe-ai-discovery' ), $enabled ? 'ok' : 'na', $enabled ? __( 'Enabled', 'serfe-ai-discovery' ) : __( 'Disabled', 'serfe-ai-discovery' ), __( 'Configure discovery in the MCP Server tab and run checks.', 'serfe-ai-discovery' ) );
 		} else {

@@ -310,7 +310,7 @@ final class Cache_Integrations {
 	public static function cached_agent_link_header_strings( $homepage_only = false ) {
 		$headers = array();
 		if ( $homepage_only ) {
-			if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::available() && get_option( MCP_Discovery::OPTION, '' ) ) {
+			if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::enabled() ) {
 				$headers[] = sprintf( 'Link: <%s>; rel="describedby"; type="application/json"', esc_url_raw( home_url( MCP_Discovery::PATH ) ) );
 			}
 			if ( class_exists( __NAMESPACE__ . '\Settings' ) && class_exists( __NAMESPACE__ . '\Discovery' ) && Settings::api_catalog_enabled() ) {
