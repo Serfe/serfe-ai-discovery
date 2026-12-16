@@ -111,6 +111,10 @@ No. Public Markdown requires public, published content and an unauthenticated re
 
 It focuses on foundational AI Discovery capabilities and does not implement an MCP server, OAuth authorization system, Agent Skills index, or Agentic Commerce solution. After you implement one, Discovery Checks can help verify its expected public discovery state.
 
+= Does the plugin work with W3 Total Cache? =
+
+Yes. With the Disk: Enhanced page cache on Apache, the plugin keeps its Link headers on cached pages through W3 Total Cache's own header rules. `Link` must remain in **Page Cache → Specify page headers**, as it is by default. Purge the page cache after enabling the plugin. With nginx, cached pages served by the web server do not include these headers.
+
 = How can I check whether my website is ready for AI agents? =
 
 Start with Discovery Checks to confirm public discovery files, Link headers, Markdown responses, and optional resources. You can also use ["Is It Agent-Ready"](https://isitagentready.com/) for a publicly deployed website; external tools cannot inspect local or private environments.

@@ -58,6 +58,24 @@ Eligible HTML pages include a link to their Markdown alternative:
 
 Optional `llms.txt` and sitemap Link headers use persisted verification state, independent of disposable diagnostic transients. Run Discovery Checks to initialize it. Daily scheduled checks reverify resources; the last verification remains usable for at most seven days on dynamic responses. No public cache miss probes URLs. Administrator checks synchronize supported integrations and retry missing homepage headers once, purging only the WP Rocket homepage when necessary. External caches can retain older headers until refreshed. WP Rocket configuration inspection runs in administration and verification events, not public plugin boot.
 
+## W3 Total Cache Link Headers
+
+With the W3 Total Cache **Disk: Enhanced** page cache, the web server serves cached HTML files directly, without PHP, and W3TC does not store response headers by default. Without this integration, cached pages lose the plugin's Link headers (`llms.txt`, sitemap, Markdown alternate and, on the homepage, API Catalog, REST service description and MCP Server Card). The HTML `<link rel="alternate" type="text/markdown">` element is part of the cached HTML and is not affected. Other W3TC engines (Disk: Basic, Redis, Memcached, APCu) store the headers listed in **Page Cache → Specify page headers** and replay them from PHP.
+
+How it works on Apache:
+
+- Link headers are sent through `Cache_Integrations::send_link_header()`, which records the values sent by the plugin during the request.
+- When W3TC stores a Disk: Enhanced entry, the plugin keeps those values through W3TC's `w3tc_pagecache_set_header` filter, the mechanism W3TC uses for its own preload Link headers. Other Link headers, such as those of WordPress core, are still dropped.
+- W3TC writes the `Header` rules to an `.htaccess` file in the entry's directory, for example `wp-content/cache/page_enhanced/example.com/sample-page/.htaccess`, and removes it when it purges that entry.
+- In Multisite, W3TC keeps each site's static-file rules, including the gzip encoding of `.html_gzip` files, in the `.htaccess` file of the directory that also stores the site's homepage entry. Letting W3TC store headers there would replace those rules, so the homepage headers are written by the plugin to a separate block of that file, between `# BEGIN Serfe AI Discovery cached headers` and `# END Serfe AI Discovery cached headers`. The block only matches the homepage files, not the subdirectories of other pages. W3TC's own block is kept, or regenerated through W3TC when the file is missing. W3TC only rewrites the content between its own markers.
+
+Requirements and limitations:
+
+- `Link` must remain in W3TC's **Specify page headers** list. It is included by default; W3TC shows the field as read-only while Disk: Enhanced is selected, but still applies the stored list.
+- Apache must allow `.htaccess` overrides for `mod_headers` in the cache directory, as W3TC already requires for its own rules.
+- Pages cached before this integration was active keep serving without the headers until they are purged or regenerated.
+- Nginx does not read `.htaccess` files and W3TC does not generate header rules for it, so cached pages served by nginx do not include these headers.
+
 ## Persistent Markdown Cache
 
 Generated documents are guarded data files under `WP_CONTENT_DIR/cache/serfe-ai-discovery/site-{blog-id}`. Eligibility is checked before every read. Content and metadata changes invalidate the affected document and collections; global configuration changes invalidate all documents. Regeneration happens on the next Markdown request, not while saving a page. HTML page-cache purges and transient cleanup do not invalidate Markdown.

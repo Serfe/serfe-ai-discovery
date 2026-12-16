@@ -199,6 +199,67 @@ $assert_same( $gen_before, $gen_after, 'External HTML purge preserves Markdown c
 Cache_Integrations::purge_page_caches();
 $assert_true( true, 'purge_page_caches executes safely when third party plugins are inactive' );
 
+// 9. Check W3 Total Cache Disk: Enhanced keeps only the plugin's Link headers.
+function wp_delete_file( $file ) {
+	if ( file_exists( $file ) ) {
+		unlink( $file );
+	}
+}
+
+$w3tc_root = sys_get_temp_dir() . '/serfe-w3tc-test-' . getmypid();
+define( 'W3TC_CACHE_PAGE_ENHANCED_DIR', $w3tc_root . '/page_enhanced' );
+define( 'W3TC_MARKER_BEGIN_PGCACHE_CACHE', '# BEGIN W3TC Page Cache cache' );
+define( 'W3TC_MARKER_END_PGCACHE_CACHE', '# END W3TC Page Cache cache' );
+require_once __DIR__ . '/support/w3tc-stubs.php';
+
+$site_dir = W3TC_CACHE_PAGE_ENHANCED_DIR . '/example.com';
+mkdir( $site_dir, 0777, true );
+$GLOBALS['w3tc_test_rules_path'] = $site_dir . '/.htaccess';
+
+$alternate_link = '<https://example.com/sample-page.md>; rel="alternate"; type="text/markdown"';
+$catalog_link   = '<https://example.com/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"; profile="https://www.rfc-editor.org/info/rfc9727"';
+$core_link      = '<https://example.com/wp-json/>; rel="https://api.w.org/"';
+Cache_Integrations::send_link_header( $alternate_link );
+Cache_Integrations::send_link_header( $catalog_link );
+
+Cache_Integrations::filter_w3tc_pagecache_set( array(), 'example.com/sample-page/_index_slash_ssl.html', '' );
+$assert_same(
+	array(
+		'n'           => 'Link',
+		'v'           => $alternate_link,
+		'files_match' => Cache_Integrations::W3TC_FILES_MATCH,
+	),
+	Cache_Integrations::filter_w3tc_pagecache_set_header( null, array( 'n' => 'Link', 'v' => $alternate_link ), 'file_generic' ),
+	'Keeps plugin Link headers in W3TC Disk: Enhanced entries'
+);
+$assert_same( null, Cache_Integrations::filter_w3tc_pagecache_set_header( null, array( 'n' => 'Link', 'v' => $core_link ), 'file_generic' ), 'Leaves Link headers not sent by the plugin to W3TC' );
+$assert_same( null, Cache_Integrations::filter_w3tc_pagecache_set_header( null, array( 'n' => 'Vary', 'v' => 'Accept' ), 'file_generic' ), 'Leaves non-Link headers to W3TC' );
+$other_engine = array( 'n' => 'Link', 'v' => $alternate_link );
+$assert_same( $other_engine, Cache_Integrations::filter_w3tc_pagecache_set_header( $other_engine, $other_engine, 'redis' ), 'Does not change headers for other W3TC engines' );
+$assert_true( ! file_exists( $GLOBALS['w3tc_test_rules_path'] ), 'Does not write the W3TC rules file for regular entries' );
+
+$w3tc_rules = "# BEGIN W3TC Page Cache cache\nAddEncoding gzip .html_gzip\n# END W3TC Page Cache cache\n";
+file_put_contents( $GLOBALS['w3tc_test_rules_path'], $w3tc_rules );
+Cache_Integrations::filter_w3tc_pagecache_set( array(), 'example.com/_index_slash_ssl.html', '' );
+$assert_same( null, Cache_Integrations::filter_w3tc_pagecache_set_header( null, array( 'n' => 'Link', 'v' => $catalog_link ), 'file_generic' ), 'Does not let W3TC replace the shared rules file' );
+Cache_Integrations::filter_w3tc_pagecache_set_header( null, array( 'n' => 'Link', 'v' => $catalog_link ), 'file_generic' );
+$shared_rules = (string) file_get_contents( $GLOBALS['w3tc_test_rules_path'] );
+$assert_same( 0, strpos( $shared_rules, $w3tc_rules ), 'Keeps the existing W3TC block in the shared rules file' );
+$assert_same( 1, substr_count( $shared_rules, Cache_Integrations::W3TC_MARKER_BEGIN ), 'Writes one plugin header block without duplicates' );
+$assert_true( false !== strpos( $shared_rules, "Header add Link '" . $catalog_link . "'" ), 'Writes the homepage API Catalog Link header rule' );
+$assert_true( false !== strpos( $shared_rules, '<If "%{REQUEST_FILENAME} =~ m#/page_enhanced/example\.com/_index[^/]*$#">' ), 'Limits the homepage rules to files of the shared directory' );
+
+unlink( $GLOBALS['w3tc_test_rules_path'] );
+Cache_Integrations::filter_w3tc_pagecache_set_header( null, array( 'n' => 'Link', 'v' => $catalog_link ), 'file_generic' );
+$regenerated_rules = (string) file_get_contents( $GLOBALS['w3tc_test_rules_path'] );
+$assert_true( 0 === strpos( $regenerated_rules, W3TC_MARKER_BEGIN_PGCACHE_CACHE ) && false !== strpos( $regenerated_rules, 'AddEncoding gzip .html_gzip' ), 'Regenerates the W3TC block when the shared rules file is missing' );
+$assert_true( false !== strpos( $regenerated_rules, Cache_Integrations::W3TC_MARKER_END ), 'Adds the plugin header block to a regenerated rules file' );
+
+unlink( $GLOBALS['w3tc_test_rules_path'] );
+rmdir( $site_dir );
+rmdir( W3TC_CACHE_PAGE_ENHANCED_DIR );
+rmdir( $w3tc_root );
+
 if ( $failures ) {
 	fwrite( STDERR, implode( "\n", $failures ) . "\n" );
 	exit( 1 );

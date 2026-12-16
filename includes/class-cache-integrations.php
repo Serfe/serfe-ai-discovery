@@ -27,6 +27,22 @@ final class Cache_Integrations {
 		'FacebookBot',
 	);
 
+	/** FilesMatch pattern for W3 Total Cache Disk: Enhanced HTML entries, as used by W3TC for cached Link headers. */
+	const W3TC_FILES_MATCH = '\\.html[_a-z]*$';
+
+	/** Markers of the header block kept inside the W3 Total Cache rules file. */
+	const W3TC_MARKER_BEGIN = '# BEGIN Serfe AI Discovery cached headers';
+	const W3TC_MARKER_END   = '# END Serfe AI Discovery cached headers';
+
+	/** @var array<string, bool> Link header values sent by this plugin during the current request. */
+	private static $sent_link_values = array();
+
+	/** @var string Directory, relative to the Disk: Enhanced root, of the entry being stored when it shares W3TC's rules file. */
+	private static $w3tc_shared_entry_dir = '';
+
+	/** @var array<string, bool> Link header values to store in the shared W3TC rules file. */
+	private static $w3tc_shared_links = array();
+
 	/** Register hooks for supported caching plugins. */
 	public static function register_hooks() {
 		add_action( 'updated_option', array( __CLASS__, 'publication_changed' ), 30, 3 );
@@ -46,6 +62,8 @@ final class Cache_Integrations {
 		add_filter( 'w3tc_can_cache', array( __CLASS__, 'filter_can_cache_request' ), 10, 1 );
 		add_filter( 'w3tc_can_print_comment', array( __CLASS__, 'filter_can_cache_request' ), 10, 1 );
 		add_filter( 'w3tc_pagecache_rules_apache', array( __CLASS__, 'filter_htaccess_bypass_markdown' ), 10, 1 );
+		add_filter( 'w3tc_pagecache_set', array( __CLASS__, 'filter_w3tc_pagecache_set' ), 10, 3 );
+		add_filter( 'w3tc_pagecache_set_header', array( __CLASS__, 'filter_w3tc_pagecache_set_header' ), 20, 3 );
 		add_action( 'w3tc_flush_all', array( __CLASS__, 'on_cache_purged' ), 20, 0 );
 		add_action( 'w3tc_flush_posts', array( __CLASS__, 'on_cache_purged' ), 20, 0 );
 		add_action( 'w3tc_pgcache_flush', array( __CLASS__, 'on_cache_purged' ), 20, 0 );
@@ -154,6 +172,218 @@ final class Cache_Integrations {
 			return false;
 		}
 		return (bool) $can_cache;
+	}
+
+	/**
+	 * Send a Link header and remember it so supported page caches can store it with the HTML entry.
+	 *
+	 * @param string $value Link header value, without the field name.
+	 */
+	public static function send_link_header( $value ) {
+		$value = trim( (string) preg_replace( '/[\r\n\x00]/', '', (string) $value ) );
+		if ( '' === $value || headers_sent() ) {
+			return;
+		}
+		header( 'Link: ' . $value, false );
+		self::$sent_link_values[ $value ] = true;
+	}
+
+	/**
+	 * Track the W3 Total Cache Disk: Enhanced entry that is about to be stored.
+	 *
+	 * In Multisite, W3TC keeps each site's static-file rules (including gzip encoding) in the
+	 * .htaccess file of the directory that also stores the site's homepage entry. W3TC replaces
+	 * an entry's .htaccess file when it stores headers, so headers for that entry are written to
+	 * a separate block of the same file instead.
+	 *
+	 * @param mixed  $data       Cache entry data.
+	 * @param string $page_key   W3TC page key, relative to the Disk: Enhanced directory.
+	 * @param string $page_group W3TC page group.
+	 * @return mixed
+	 */
+	public static function filter_w3tc_pagecache_set( $data, $page_key = '', $page_group = '' ) {
+		self::$w3tc_shared_entry_dir = '';
+		if ( '' !== (string) $page_group || ! is_string( $page_key ) || '' === $page_key ) {
+			return $data;
+		}
+
+		$rules_dir = self::w3tc_rules_dir();
+		$entry_dir = trim( str_replace( '\\', '/', dirname( '/' . ltrim( str_replace( '\\', '/', $page_key ), '/' ) ) ), '/' );
+		if ( '' !== $rules_dir && $entry_dir === $rules_dir ) {
+			self::$w3tc_shared_entry_dir = $entry_dir;
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Keep this plugin's Link headers in W3 Total Cache Disk: Enhanced entries.
+	 *
+	 * W3TC drops response headers for Disk: Enhanced by default and lets other components keep
+	 * them by returning a header with a FilesMatch pattern; W3TC then writes Apache Header rules
+	 * next to the cached file. Only Link values sent by this plugin in the same request are kept.
+	 *
+	 * @param mixed  $header          Header after earlier filters, or null when dropped.
+	 * @param mixed  $header_original Original header with 'n' (name) and 'v' (value).
+	 * @param string $engine          W3TC page cache engine.
+	 * @return mixed
+	 */
+	public static function filter_w3tc_pagecache_set_header( $header, $header_original = null, $engine = '' ) {
+		if ( 'file_generic' !== (string) $engine || ! is_array( $header_original ) || ! isset( $header_original['n'], $header_original['v'] ) || 0 !== strcasecmp( (string) $header_original['n'], 'Link' ) ) {
+			return $header;
+		}
+
+		$value = trim( (string) $header_original['v'] );
+		if ( ! isset( self::$sent_link_values[ $value ] ) ) {
+			return $header;
+		}
+
+		if ( '' !== self::$w3tc_shared_entry_dir ) {
+			self::$w3tc_shared_links[ $value ] = true;
+			self::write_w3tc_shared_header_rules();
+			return $header;
+		}
+
+		return array(
+			'n'           => 'Link',
+			'v'           => $value,
+			'files_match' => self::W3TC_FILES_MATCH,
+		);
+	}
+
+	/**
+	 * Return the directory of the W3TC Apache rules file, relative to the Disk: Enhanced directory.
+	 *
+	 * @return string Empty when W3TC's rules file is not an .htaccess file inside that directory.
+	 */
+	private static function w3tc_rules_dir() {
+		$path = self::w3tc_rules_path();
+		if ( '' === $path ) {
+			return '';
+		}
+
+		$root = rtrim( str_replace( '\\', '/', (string) constant( 'W3TC_CACHE_PAGE_ENHANCED_DIR' ) ), '/' ) . '/';
+		$dir  = rtrim( str_replace( '\\', '/', dirname( $path ) ), '/' ) . '/';
+		if ( 0 !== strpos( $dir, $root ) ) {
+			return '';
+		}
+
+		return trim( substr( $dir, strlen( $root ) ), '/' );
+	}
+
+	/** @return string Absolute path of W3TC's Apache page cache rules file, or an empty string. */
+	private static function w3tc_rules_path() {
+		if ( ! defined( 'W3TC_CACHE_PAGE_ENHANCED_DIR' ) || ! class_exists( '\W3TC\Util_Rule' ) || ! method_exists( '\W3TC\Util_Rule', 'get_pgcache_rules_cache_path' ) ) {
+			return '';
+		}
+
+		$path = \W3TC\Util_Rule::get_pgcache_rules_cache_path();
+		if ( ! is_string( $path ) || '.htaccess' !== basename( $path ) ) {
+			return '';
+		}
+
+		return $path;
+	}
+
+	/**
+	 * Write the Link header block for the entry that shares W3TC's rules file.
+	 *
+	 * The W3TC block is preserved, or regenerated through W3TC when it is missing, so Apache
+	 * keeps serving compressed cache files with the right encoding.
+	 */
+	private static function write_w3tc_shared_header_rules() {
+		$path = self::w3tc_rules_path();
+		if ( '' === $path || ! defined( 'W3TC_MARKER_BEGIN_PGCACHE_CACHE' ) || ! is_dir( dirname( $path ) ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local W3TC rules file.
+		$original = is_readable( $path ) ? (string) file_get_contents( $path ) : '';
+		$contents = self::remove_w3tc_header_block( $original );
+		if ( false === strpos( $contents, (string) constant( 'W3TC_MARKER_BEGIN_PGCACHE_CACHE' ) ) ) {
+			$generated = self::w3tc_generated_cache_rules();
+			if ( '' === $generated ) {
+				return;
+			}
+			$contents = $generated . $contents;
+		}
+
+		$block = self::w3tc_shared_header_block();
+		if ( '' !== $block ) {
+			$contents = rtrim( $contents, "\n" ) . "\n" . $block;
+		}
+		if ( $contents === $original ) {
+			return;
+		}
+
+		$tmp = $path . '.' . getmypid() . '.tmp';
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- W3TC rules files are written directly, as W3TC does; a failed write must not leak warnings into the cached response.
+		if ( false === @file_put_contents( $tmp, $contents ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Apache must be able to read the rules file; best effort.
+		@chmod( $tmp, defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644 );
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- Atomic replacement of the rules file; a concurrent writer may win.
+		if ( ! @rename( $tmp, $path ) ) {
+			wp_delete_file( $tmp );
+		}
+	}
+
+	/** @return string W3TC's page cache rules for this site, including its markers, or an empty string. */
+	private static function w3tc_generated_cache_rules() {
+		if ( ! class_exists( '\W3TC\Dispatcher' ) || ! method_exists( '\W3TC\Dispatcher', 'component' ) || ! method_exists( '\W3TC\Dispatcher', 'config' ) ) {
+			return '';
+		}
+
+		$environment = \W3TC\Dispatcher::component( 'PgCache_Environment' );
+		if ( ! is_object( $environment ) || ! method_exists( $environment, 'rules_cache_generate' ) ) {
+			return '';
+		}
+
+		$rules = (string) $environment->rules_cache_generate( \W3TC\Dispatcher::config() );
+		return false === strpos( $rules, (string) constant( 'W3TC_MARKER_BEGIN_PGCACHE_CACHE' ) ) ? '' : $rules;
+	}
+
+	/** @param string $contents Rules file contents. @return string Contents without this plugin's header block. */
+	private static function remove_w3tc_header_block( $contents ) {
+		$pattern = '/\n?' . preg_quote( self::W3TC_MARKER_BEGIN, '/' ) . '.*?' . preg_quote( self::W3TC_MARKER_END, '/' ) . '\n?/s';
+		return (string) preg_replace( $pattern, "\n", (string) $contents );
+	}
+
+	/**
+	 * Build Apache Header rules limited to the cache files stored directly in the shared directory.
+	 *
+	 * Rules in an .htaccess file also apply to subdirectories, which hold the cache files of
+	 * other pages, so the block matches the request filename instead of only its basename.
+	 *
+	 * @return string
+	 */
+	private static function w3tc_shared_header_block() {
+		$lines = array();
+		foreach ( array_keys( self::$w3tc_shared_links ) as $value ) {
+			// Values are generated by this plugin; skip anything that would need Apache escaping.
+			if ( preg_match( '/[\'\\\\\r\n\x00]/', $value ) ) {
+				continue;
+			}
+			$lines[] = "        Header add Link '" . $value . "'\n";
+		}
+		if ( empty( $lines ) || '' === self::$w3tc_shared_entry_dir ) {
+			return '';
+		}
+
+		$cache_root = basename( str_replace( '\\', '/', (string) constant( 'W3TC_CACHE_PAGE_ENHANCED_DIR' ) ) );
+		$regex      = '/' . preg_quote( $cache_root . '/' . self::$w3tc_shared_entry_dir, '#' ) . '/_index[^/]*$';
+
+		$block  = self::W3TC_MARKER_BEGIN . "\n";
+		$block .= "<IfModule mod_headers.c>\n";
+		$block .= '    <If "%{REQUEST_FILENAME} =~ m#' . $regex . "#\">\n";
+		$block .= "        Header unset Link\n";
+		$block .= implode( '', $lines );
+		$block .= "    </If>\n";
+		$block .= "</IfModule>\n";
+		$block .= self::W3TC_MARKER_END . "\n";
+
+		return $block;
 	}
 
 	/**
