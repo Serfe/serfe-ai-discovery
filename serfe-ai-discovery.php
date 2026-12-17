@@ -3,8 +3,8 @@
  * Plugin Name: Serfe AI Discovery
  * Description: Publishes approved public WordPress content as alternative Markdown and discovery signals.
  * Author: Serfe
- * Author URI: https://www.serfe.com/en/
- * Version: 1.2.0
+ * Author URI: https://www.serfe.com/en/?utm_source=serfe-ai-discovery&utm_medium=plugin&utm_campaign=ai-discovery&utm_content=plugin-author
+ * Version: 1.2.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * License: GPLv2 or later

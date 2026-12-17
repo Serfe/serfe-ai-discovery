@@ -42,7 +42,7 @@ preg_match( '/\*\s*Author:\s*(.+)$/m', $main_file, $author );
 preg_match( '/\*\s*Author URI:\s*(.+)$/m', $main_file, $author_uri );
 
 $assert_same( 'Serfe', isset( $author[1] ) ? trim( $author[1] ) : '', 'Declares the expected plugin author' );
-$assert_same( 'https://www.serfe.com/en/', isset( $author_uri[1] ) ? trim( $author_uri[1] ) : '', 'Declares the Serfe author URL' );
+$assert_same( 'https://www.serfe.com/en/?utm_source=serfe-ai-discovery&utm_medium=plugin&utm_campaign=ai-discovery&utm_content=plugin-author', isset( $author_uri[1] ) ? trim( $author_uri[1] ) : '', 'Declares the Serfe author URL' );
 
 $assert_same(
 	array(
@@ -67,6 +67,21 @@ $assert_same(
 	$plugin->plugin_row_meta( array( '<a href="#">View details</a>' ), 'serfe-ai-discovery/serfe-ai-discovery.php' ),
 	'Adds the Community support metadata link'
 );
+
+// Keep referral labels fixed and complete across every Serfe website entry point.
+foreach ( array( 'serfe-ai-discovery.php', 'includes/class-settings.php', 'README.md', 'readme.txt', 'SUPPORT.md', 'SECURITY.md' ) as $file ) {
+	$content = file_get_contents( dirname( __DIR__ ) . '/' . $file );
+	preg_match_all( '~https://www\.serfe\.com/[^\s\x27"<>)]*~', $content, $links );
+	foreach ( $links[0] as $url ) {
+		$query = array();
+		parse_str( (string) parse_url( $url, PHP_URL_QUERY ), $query );
+		$assert_same( 'serfe-ai-discovery', isset( $query['utm_source'] ) ? $query['utm_source'] : '', $file . ': identifies the referral source' );
+		foreach ( array( 'utm_medium', 'utm_campaign', 'utm_content' ) as $key ) {
+			$assert_same( true, ! empty( $query[ $key ] ), $file . ': includes ' . $key );
+		}
+		$assert_same( 4, count( $query ), $file . ': only includes the four fixed campaign parameters' );
+	}
+}
 
 if ( $failures ) {
 	fwrite( STDERR, implode( "\n\n", $failures ) . "\n" );

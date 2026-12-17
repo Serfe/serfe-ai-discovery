@@ -27,7 +27,7 @@ msgid "Serfe"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://www.serfe.com/en/"
+msgid "https://www.serfe.com/en/?utm_source=serfe-ai-discovery&utm_medium=plugin&utm_campaign=ai-discovery&utm_content=plugin-author"
 msgstr ""
 
 msgid "Search public site content with keywords. Results are returned in Markdown."

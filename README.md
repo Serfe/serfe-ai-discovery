@@ -148,7 +148,7 @@ Contribute through the official projects for [Spanish](https://translate.wordpre
 
 ## About Serfe
 
-[Serfe](https://www.serfe.com/) builds web applications and integrations and helps organizations prepare for the emerging Agentic Web. For professional help with AI readiness and a broader GEO strategy, explore [Serfe's services](https://www.serfe.com/).
+[Serfe](https://www.serfe.com/?utm_source=serfe-ai-discovery&utm_medium=documentation&utm_campaign=ai-discovery&utm_content=readme-about) builds web applications and integrations and helps organizations prepare for the emerging Agentic Web. For professional help with AI readiness and a broader GEO strategy, explore [Serfe's services](https://www.serfe.com/?utm_source=serfe-ai-discovery&utm_medium=documentation&utm_campaign=geo-assessment&utm_content=readme-services).
 
 ## License
 

@@ -2,7 +2,7 @@
 Tags: ai, llms-txt, robots-txt, markdown, ai-agents
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,7 +81,7 @@ Run Discovery Checks to review the public resources and responses on your site. 
 
 = Where can I get help? =
 
-Visit the [GitHub repository](https://github.com/Serfe/serfe-ai-discovery) for documentation, issue reporting, and contributions. For professional help with AI readiness and a broader GEO strategy, explore [Serfe's services](https://www.serfe.com/).
+Visit the [GitHub repository](https://github.com/Serfe/serfe-ai-discovery) for documentation, issue reporting, and contributions. For professional help with AI readiness and a broader GEO strategy, explore [Serfe's services](https://www.serfe.com/?utm_source=serfe-ai-discovery&utm_medium=wordpress-org&utm_campaign=geo-assessment&utm_content=listing-services).
 
 == Screenshots ==
 

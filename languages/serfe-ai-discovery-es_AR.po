@@ -33,8 +33,8 @@ msgid "Serfe"
 msgstr "Serfe"
 
 #. Author URI of the plugin
-msgid "https://www.serfe.com/en/"
-msgstr "https://www.serfe.com/en/"
+msgid "https://www.serfe.com/en/?utm_source=serfe-ai-discovery&utm_medium=plugin&utm_campaign=ai-discovery&utm_content=plugin-author"
+msgstr "https://www.serfe.com/en/?utm_source=serfe-ai-discovery&utm_medium=plugin&utm_campaign=ai-discovery&utm_content=plugin-author"
 
 msgid "Previous page"
 msgstr "Página anterior"

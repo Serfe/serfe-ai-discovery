@@ -4,6 +4,12 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-17
+
+### Changed
+- Add consistent campaign parameters to Serfe website links to distinguish plugin, WordPress.org listing, and documentation referrals without sending site or user identifiers.
+- Refocus the README on plugin benefits, its origins, basic configuration, and practical MCP discovery setup; group advanced hosting and cache guidance in a separate technical reference.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
