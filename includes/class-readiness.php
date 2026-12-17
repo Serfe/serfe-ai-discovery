@@ -135,6 +135,15 @@ final class Readiness {
 					<?php /* translators: %s: comma-separated list of active page-cache plugins. */ ?>
 					<p class="description"><?php echo esc_html( sprintf( __( 'Active page cache detected: %s. If cached HTML pages were generated before updating discovery settings, purge the site cache before re-running checks.', 'serfe-ai-discovery' ), implode( ', ', $cache_plugins ) ) ); ?></p>
 				<?php endif; ?>
+				<?php if ( class_exists( __NAMESPACE__ . '\Cache_Integrations' ) && Cache_Integrations::is_w3tc_active() && 1 === (int) Settings::choices()['markdown_enabled'] ) : ?>
+					<details class="serfe-help-details"><summary><?php esc_html_e( 'W3 Total Cache and Markdown content negotiation', 'serfe-ai-discovery' ); ?></summary>
+						<p><?php esc_html_e( 'W3 Total Cache can return a cached HTML page before WordPress loads plugins, including when a request asks for Markdown with Accept: text/markdown. Direct .md URLs are not affected.', 'serfe-ai-discovery' ); ?></p>
+						<?php /* translators: %s: text of the wp-config.php comment that ends custom settings. */ ?>
+						<p><?php echo esc_html( sprintf( __( 'To serve Markdown to those requests, add this code to wp-config.php, above the line that contains %s, then purge the page cache:', 'serfe-ai-discovery' ), "That's all, stop editing!" ) ); ?></p>
+						<pre style="white-space: pre-wrap;"><code><?php echo esc_html( Cache_Integrations::w3tc_wp_config_snippet() ); ?></code></pre>
+						<p class="description"><?php esc_html_e( 'With Disk: Enhanced, W3 Total Cache must also update its rewrite rules: it does so on the next administration page load when it manages them, or when you save its Page Cache settings. On nginx, reload nginx after W3 Total Cache updates its configuration file.', 'serfe-ai-discovery' ); ?></p>
+					</details>
+				<?php endif; ?>
 				<details class="serfe-help-details"><summary><?php esc_html_e( 'About XML Sitemaps', 'serfe-ai-discovery' ); ?></summary>
 					<p><?php esc_html_e( 'An XML sitemap lists canonical public URLs in a machine-readable format, helping crawlers and technical tools find the right pages.', 'serfe-ai-discovery' ); ?></p>
 					<p><?php esc_html_e( 'Include live public URLs only. Exclude redirects, noindex content, duplicates, private pages, search pages, cart, checkout, and account pages.', 'serfe-ai-discovery' ); ?></p>

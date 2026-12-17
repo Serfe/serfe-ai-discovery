@@ -14,6 +14,7 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 ### Fixed
 - Keep MCP Server Card descriptions within the current v1 schema length limit.
 - Keep Link headers on HTML served from the W3 Total Cache Disk: Enhanced page cache on Apache, including the API Catalog and Markdown alternate links.
+- Let `Accept: text/markdown` requests bypass W3 Total Cache static page cache rules on Apache and nginx, add `Vary: Accept` to HTML served from its Disk: Enhanced cache on Apache, and show the `wp-config.php` code needed for its PHP page cache in Discovery Checks.
 
 ### Added
 - Public keyword search for agents, enabled with Markdown, with HTML and Markdown discovery metadata and dedicated checks.

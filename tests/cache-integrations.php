@@ -259,6 +259,28 @@ unlink( $GLOBALS['w3tc_test_rules_path'] );
 rmdir( $site_dir );
 rmdir( W3TC_CACHE_PAGE_ENHANCED_DIR );
 rmdir( $w3tc_root );
+// 10. Check W3 Total Cache Disk: Enhanced Markdown negotiation rules.
+$w3tc_conditions = "    RewriteCond %{REQUEST_METHOD} !=POST\n";
+$w3tc_apache     = Cache_Integrations::filter_w3tc_apache_rewrite_cond( $w3tc_conditions );
+$assert_same( $w3tc_conditions . "    RewriteCond %{HTTP:Accept} !text/markdown [NC]\n", $w3tc_apache, 'Adds the Accept: text/markdown condition to W3TC Apache cache rules' );
+$assert_same( $w3tc_apache, Cache_Integrations::filter_w3tc_apache_rewrite_cond( $w3tc_apache ), 'Does not duplicate the W3TC Apache condition' );
+
+$w3tc_nginx = Cache_Integrations::filter_w3tc_nginx_rewrite_cond( '' );
+$assert_same( "if (\$http_accept ~* \"text/markdown\") {\n    set \$w3tc_rewrite 0;\n}\n", $w3tc_nginx, 'Adds the Accept: text/markdown block to W3TC nginx cache rules' );
+$assert_same( $w3tc_nginx, Cache_Integrations::filter_w3tc_nginx_rewrite_cond( $w3tc_nginx ), 'Does not duplicate the W3TC nginx block' );
+
+$w3tc_vary = Cache_Integrations::filter_w3tc_apache_vary_accept( '' );
+$assert_true( false !== strpos( $w3tc_vary, 'Header always merge Vary Accept "expr=%{REQUEST_FILENAME} =~ m#/page_enhanced/.+\\.html[_a-z]*$#"' ), 'Adds Vary: Accept to HTML files served from the W3TC Disk: Enhanced cache' );
+$assert_true( false !== strpos( $w3tc_vary, '<IfModule mod_headers.c>' ), 'Guards the W3TC Vary rule with mod_headers' );
+$assert_same( $w3tc_vary, Cache_Integrations::filter_w3tc_apache_vary_accept( $w3tc_vary ), 'Does not duplicate the W3TC Vary rule' );
+
+$w3tc_snippet = Cache_Integrations::w3tc_wp_config_snippet();
+$assert_true( false !== strpos( $w3tc_snippet, "define( 'DONOTCACHEPAGE', true );" ), 'Provides the wp-config.php W3TC bypass for Markdown requests' );
+$snippet_file = tempnam( sys_get_temp_dir(), 'serfe-snippet' );
+file_put_contents( $snippet_file, '<?php ' . $w3tc_snippet );
+exec( escapeshellarg( PHP_BINARY ) . ' -l ' . escapeshellarg( $snippet_file ) . ' 2>&1', $lint_output, $lint_status );
+unlink( $snippet_file );
+$assert_same( 0, $lint_status, 'The wp-config.php snippet is valid PHP' );
 
 if ( $failures ) {
 	fwrite( STDERR, implode( "\n", $failures ) . "\n" );
