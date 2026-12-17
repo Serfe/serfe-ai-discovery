@@ -759,6 +759,20 @@ msgstr ""
 msgid "Active page cache detected: %s. If cached HTML pages were generated before updating discovery settings, purge the site cache before re-running checks."
 msgstr ""
 
+msgid "W3 Total Cache and Markdown content negotiation"
+msgstr ""
+
+msgid "W3 Total Cache can return a cached HTML page before WordPress loads plugins, including when a request asks for Markdown with Accept: text/markdown. Direct .md URLs are not affected."
+msgstr ""
+
+#. translators: %s: text of the wp-config.php comment that ends custom settings.
+#, php-format
+msgid "To serve Markdown to those requests, add this code to wp-config.php, above the line that contains %s, then purge the page cache:"
+msgstr ""
+
+msgid "With Disk: Enhanced, W3 Total Cache must also update its rewrite rules: it does so on the next administration page load when it manages them, or when you save its Page Cache settings. On nginx, reload nginx after W3 Total Cache updates its configuration file."
+msgstr ""
+
 msgid "About XML Sitemaps"
 msgstr ""
 

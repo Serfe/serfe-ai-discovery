@@ -24,6 +24,7 @@ final class Discovery {
 		add_action( 'template_redirect', array( $this, 'send_homepage_agent_link_headers' ), 0 );
 		add_action( 'template_redirect', array( $this, 'send_agent_discovery_link_headers' ), 1 );
 		add_action( 'wp_head', array( $this, 'render_html_alternate' ) );
+		add_action( 'wp_head', array( $this, 'render_agent_discovery_links' ) );
 		add_action( 'template_redirect', array( $this, 'send_http_link_header' ), 11 );
 	}
 
@@ -54,7 +55,7 @@ final class Discovery {
 			return;
 		}
 		if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::enabled() ) {
-			header( sprintf( 'Link: <%s>; rel="describedby"; type="application/json"', esc_url_raw( home_url( MCP_Discovery::PATH ) ) ), false );
+			Cache_Integrations::send_link_header( sprintf( '<%s>; rel="describedby"; type="application/json"', esc_url_raw( home_url( MCP_Discovery::PATH ) ) ) );
 		}
 		if ( ! Settings::api_catalog_enabled() ) {
 			return;
@@ -62,8 +63,8 @@ final class Discovery {
 
 		$catalog_url = home_url( self::API_CATALOG_PATH );
 		$rest_url    = rest_url();
-		header( sprintf( 'Link: <%s>; rel="api-catalog"; type="application/linkset+json"; profile="%s"', esc_url_raw( $catalog_url ), self::API_CATALOG_PROFILE ), false );
-		header( sprintf( 'Link: <%s>; rel="service-desc"; type="application/json"', esc_url_raw( $rest_url ) ), false );
+		Cache_Integrations::send_link_header( sprintf( '<%s>; rel="api-catalog"; type="application/linkset+json"; profile="%s"', esc_url_raw( $catalog_url ), self::API_CATALOG_PROFILE ) );
+		Cache_Integrations::send_link_header( sprintf( '<%s>; rel="service-desc"; type="application/json"', esc_url_raw( $rest_url ) ) );
 	}
 
 	/** Announce verified llms.txt and XML sitemap resources with RFC 8288 Link headers. */
@@ -76,15 +77,55 @@ final class Discovery {
 			if ( ! isset( $link['url'], $link['rel'], $link['type'] ) ) {
 				continue;
 			}
-			header(
+			Cache_Integrations::send_link_header(
 				sprintf(
-					'Link: <%1$s>; rel="%2$s"; type="%3$s"',
+					'<%1$s>; rel="%2$s"; type="%3$s"',
 					esc_url_raw( $link['url'] ),
 					sanitize_key( $link['rel'] ),
 					sanitize_text_field( $link['type'] )
-				),
-				false
+				)
 			);
+		}
+	}
+
+	/** Print discovery signals in cached HTML even when a proxy strips HTTP Link headers. */
+	public function render_agent_discovery_links() {
+		if ( is_feed() || is_embed() || is_404() || is_search() ) {
+			return;
+		}
+
+		$links = ( new Readiness() )->agent_discovery_links();
+		if ( is_front_page() ) {
+			if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::enabled() ) {
+				$links[] = array(
+					'url'  => home_url( MCP_Discovery::PATH ),
+					'rel'  => 'describedby',
+					'type' => 'application/json',
+				);
+			}
+			if ( Settings::api_catalog_enabled() ) {
+				$links[] = array(
+					'url'     => home_url( self::API_CATALOG_PATH ),
+					'rel'     => 'api-catalog',
+					'type'    => 'application/linkset+json',
+					'profile' => self::API_CATALOG_PROFILE,
+				);
+				$links[] = array(
+					'url'  => rest_url(),
+					'rel'  => 'service-desc',
+					'type' => 'application/json',
+				);
+			}
+		}
+		foreach ( $links as $link ) {
+			if ( ! isset( $link['url'], $link['rel'], $link['type'] ) ) {
+				continue;
+			}
+			printf( '<link rel="%s" type="%s" href="%s"', esc_attr( $link['rel'] ), esc_attr( $link['type'] ), esc_url( $link['url'] ) );
+			if ( isset( $link['profile'] ) ) {
+				printf( ' profile="%s"', esc_url( $link['profile'] ) );
+			}
+			echo " />\n";
 		}
 	}
 
@@ -297,6 +338,7 @@ final class Discovery {
 	 * Priority 11 mirrors the core Link headers without replacing them. On a WP
 	 * Rocket cache hit WordPress does not load, so this header is absent; the
 	 * alternate element stored in the cached HTML remains the reliable signal.
+	 * W3 Total Cache Disk: Enhanced entries keep it through Cache_Integrations.
 	 * Markdown responses exit at dispatcher priority 0 and never reach this hook.
 	 */
 	public function send_http_link_header() {
@@ -305,7 +347,7 @@ final class Discovery {
 			return;
 		}
 
-		header( sprintf( 'Link: <%s>; rel="alternate"; type="text/markdown"', sanitize_url( $url ) ), false );
+		Cache_Integrations::send_link_header( sprintf( '<%s>; rel="alternate"; type="text/markdown"', sanitize_url( $url ) ) );
 		header( 'Vary: Accept', false );
 	}
 

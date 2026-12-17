@@ -7,6 +7,7 @@ require_once dirname( __DIR__ ) . '/includes/class-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-exclusions.php';
 require_once dirname( __DIR__ ) . '/includes/class-editorial-content.php';
 require_once dirname( __DIR__ ) . '/includes/class-discovery.php';
+require_once dirname( __DIR__ ) . '/includes/class-readiness.php';
 
 use Serfe\AI_Discovery\Discovery;
 use Serfe\AI_Discovery\Product_Generator;
@@ -182,6 +183,22 @@ function get_option( $option, $default = false ) {
 	return isset( $GLOBALS['discovery_test_options'][ $option ] ) ? $GLOBALS['discovery_test_options'][ $option ] : $default;
 }
 
+function get_transient( $key ) {
+	return false;
+}
+
+function esc_attr( $value ) {
+	return htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' );
+}
+
+function esc_url( $value ) {
+	return htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' );
+}
+
+function rest_url() {
+	return 'https://example.com/wp-json/';
+}
+
 function post_type_exists( $type ) {
 	return in_array( $type, array( 'post', 'page', 'product', 'book' ), true );
 }
@@ -238,6 +255,10 @@ function get_post_meta( $post_id, $key, $single ) {
 
 function get_queried_object() {
 	return $GLOBALS['discovery_test_context']['post'];
+}
+
+function get_queried_object_id() {
+	return get_queried_object()->ID;
 }
 
 function wc_get_product( $product_id ) {
@@ -493,6 +514,55 @@ $assert_same(
 	Discovery::api_catalog_document( 'https://serfe.test/.well-known/api-catalog', 'https://serfe.test/wp-json/' ),
 	'Builds an RFC 9727 Linkset API catalog'
 );
+
+// HTML discovery must not depend on response headers surviving the cache or proxy.
+$GLOBALS['discovery_test_home_url'] = 'https://example.com';
+$GLOBALS['discovery_test_context'] = array( 'front_page' => true, 'feed' => false, 'embed' => false );
+$GLOBALS['discovery_test_options'][ Settings::OPTION ] = array( 'schema_version' => 3, 'api_catalog_enabled' => 1 );
+$GLOBALS['discovery_test_options'][ \Serfe\AI_Discovery\Readiness::LINK_HEADERS_OPTION ] = array(
+	'expires_at' => time() + 3600,
+	'links' => array(
+		array( 'url' => 'https://example.com/llms.txt', 'rel' => 'describedby', 'type' => 'text/plain' ),
+		array( 'url' => 'https://example.com/wp-sitemap.xml', 'rel' => 'related', 'type' => 'application/xml' ),
+	),
+);
+$render_links = function () use ( $discovery ) {
+	ob_start();
+	$discovery->render_agent_discovery_links();
+	return ob_get_clean();
+};
+$html = $render_links();
+$assert_same( true, false !== strpos( $html, '<link rel="api-catalog" type="application/linkset+json" href="https://example.com/.well-known/api-catalog" profile="https://www.rfc-editor.org/info/rfc9727" />' ), 'Homepage HTML advertises the enabled API catalog and profile' );
+$assert_same( true, false !== strpos( $html, '<link rel="service-desc" type="application/json" href="https://example.com/wp-json/" />' ), 'Homepage HTML advertises the REST service description' );
+$assert_same( true, false !== strpos( $html, 'href="https://example.com/llms.txt"' ) && false !== strpos( $html, 'href="https://example.com/wp-sitemap.xml"' ), 'HTML advertises verified llms.txt and sitemap resources' );
+$assert_same( false, false !== strpos( $html, 'rel="https://api.w.org/"' ), 'Does not duplicate WordPress core discovery links' );
+$GLOBALS['discovery_test_context']['front_page'] = false;
+$html = $render_links();
+$assert_same( false, false !== strpos( $html, 'api-catalog' ) || false !== strpos( $html, 'service-desc' ), 'Homepage-only HTML signals do not appear on inner pages' );
+$assert_same( true, false !== strpos( $html, 'llms.txt' ), 'Inner pages retain verified resource links' );
+$GLOBALS['discovery_test_context']['front_page'] = true;
+$GLOBALS['discovery_test_options'][ Settings::OPTION ]['api_catalog_enabled'] = 0;
+$assert_same( false, false !== strpos( $render_links(), 'api-catalog' ), 'Disabled catalog is not advertised in HTML' );
+$GLOBALS['discovery_test_options'][ \Serfe\AI_Discovery\Readiness::LINK_HEADERS_OPTION ]['expires_at'] = time() - 1;
+$assert_same( '', $render_links(), 'Expired verification is not advertised in HTML' );
+$GLOBALS['discovery_test_options'][ Settings::OPTION ]['api_catalog_enabled'] = 1;
+foreach ( array( 'feed', 'embed', 'not_found', 'search' ) as $context ) {
+	$GLOBALS['discovery_test_context'][ $context ] = true;
+	$assert_same( '', $render_links(), 'Does not publish discovery HTML on ' . $context );
+	$GLOBALS['discovery_test_context'][ $context ] = false;
+}
+$GLOBALS['discovery_test_context']['singular'] = true;
+$GLOBALS['discovery_test_context']['logged_in'] = false;
+$GLOBALS['discovery_test_context']['publicly_viewable'] = true;
+$GLOBALS['discovery_test_context']['post'] = new WP_Post( 1, 'post' );
+$GLOBALS['discovery_test_options'][ Settings::OPTION ] = array( 'schema_version' => 3, 'markdown_enabled' => 1 );
+ob_start();
+$discovery->render_html_alternate();
+$assert_same( '<link rel="alternate" type="text/markdown" href="https://example.com/item-1.md" />' . "\n", ob_get_clean(), 'Existing Markdown alternate remains available in HTML' );
+$GLOBALS['discovery_test_context']['post']->post_password = 'secret';
+ob_start();
+$discovery->render_html_alternate();
+$assert_same( '', ob_get_clean(), 'HTML fallback never advertises protected Markdown' );
 
 if ( $failures ) {
 	fwrite( STDERR, implode( "\n", $failures ) . "\n" );

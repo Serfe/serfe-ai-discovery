@@ -894,6 +894,20 @@ msgstr ""
 "caché antes de actualizar la configuración de descubrimiento, vacía la caché"
 " del sitio antes de volver a ejecutar las comprobaciones."
 
+msgid "W3 Total Cache and Markdown content negotiation"
+msgstr "W3 Total Cache y negociación de contenido Markdown"
+
+msgid "W3 Total Cache can return a cached HTML page before WordPress loads plugins, including when a request asks for Markdown with Accept: text/markdown. Direct .md URLs are not affected."
+msgstr "W3 Total Cache puede devolver una página HTML en caché antes de que WordPress cargue los plugins, incluso cuando una solicitud pide Markdown con Accept: text/markdown. Las URL .md directas no se ven afectadas."
+
+#. translators: %s: text of the wp-config.php comment that ends custom settings.
+#, php-format
+msgid "To serve Markdown to those requests, add this code to wp-config.php, above the line that contains %s, then purge the page cache:"
+msgstr "Para servir Markdown a esas solicitudes, agrega este código a wp-config.php, encima de la línea que contiene %s, y luego vacía la caché de páginas:"
+
+msgid "With Disk: Enhanced, W3 Total Cache must also update its rewrite rules: it does so on the next administration page load when it manages them, or when you save its Page Cache settings. On nginx, reload nginx after W3 Total Cache updates its configuration file."
+msgstr "Con Disk: Enhanced, W3 Total Cache también debe actualizar sus reglas de reescritura: lo hace en la siguiente carga de una página de administración cuando las gestiona, o cuando guardas su configuración de Page Cache. En nginx, recarga nginx después de que W3 Total Cache actualice su archivo de configuración."
+
 msgid "About XML Sitemaps"
 msgstr "Acerca de los mapas del sitio XML"
 
