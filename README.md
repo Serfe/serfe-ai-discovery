@@ -60,6 +60,8 @@ Optional `llms.txt` and sitemap Link headers use persisted verification state, i
 
 ## W3 Total Cache Link Headers
 
+Discovery signals are also included as `<link>` elements in the HTML `<head>`, independently of HTTP headers: the enabled API Catalog (including its profile), REST service description and MCP Server Card on the homepage, verified `llms.txt` and sitemap resources on normal HTML pages, and the existing Markdown alternate on eligible enabled content. This fallback remains in cached HTML when cPanel, a CDN or a reverse proxy strips `Link` response headers. WordPress core remains responsible for its own REST, JSON alternate and shortlink elements; the plugin does not duplicate them. Themes must call `wp_head()`, and caches must be purged after changing publication settings. HTML links do not replace `Vary: Accept` or the W3TC negotiation bypass described below.
+
 With the W3 Total Cache **Disk: Enhanced** page cache, the web server serves cached HTML files directly, without PHP, and W3TC does not store response headers by default. Without this integration, cached pages lose the plugin's Link headers (`llms.txt`, sitemap, Markdown alternate and, on the homepage, API Catalog, REST service description and MCP Server Card). The HTML `<link rel="alternate" type="text/markdown">` element is part of the cached HTML and is not affected. Other W3TC engines (Disk: Basic, Redis, Memcached, APCu) store the headers listed in **Page Cache → Specify page headers** and replay them from PHP.
 
 How it works on Apache:

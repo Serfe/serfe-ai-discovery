@@ -24,6 +24,7 @@ final class Discovery {
 		add_action( 'template_redirect', array( $this, 'send_homepage_agent_link_headers' ), 0 );
 		add_action( 'template_redirect', array( $this, 'send_agent_discovery_link_headers' ), 1 );
 		add_action( 'wp_head', array( $this, 'render_html_alternate' ) );
+		add_action( 'wp_head', array( $this, 'render_agent_discovery_links' ) );
 		add_action( 'template_redirect', array( $this, 'send_http_link_header' ), 11 );
 	}
 
@@ -84,6 +85,47 @@ final class Discovery {
 					sanitize_text_field( $link['type'] )
 				)
 			);
+		}
+	}
+
+	/** Print discovery signals in cached HTML even when a proxy strips HTTP Link headers. */
+	public function render_agent_discovery_links() {
+		if ( is_feed() || is_embed() || is_404() || is_search() ) {
+			return;
+		}
+
+		$links = ( new Readiness() )->agent_discovery_links();
+		if ( is_front_page() ) {
+			if ( class_exists( __NAMESPACE__ . '\MCP_Discovery' ) && MCP_Discovery::enabled() ) {
+				$links[] = array(
+					'url'  => home_url( MCP_Discovery::PATH ),
+					'rel'  => 'describedby',
+					'type' => 'application/json',
+				);
+			}
+			if ( Settings::api_catalog_enabled() ) {
+				$links[] = array(
+					'url'     => home_url( self::API_CATALOG_PATH ),
+					'rel'     => 'api-catalog',
+					'type'    => 'application/linkset+json',
+					'profile' => self::API_CATALOG_PROFILE,
+				);
+				$links[] = array(
+					'url'  => rest_url(),
+					'rel'  => 'service-desc',
+					'type' => 'application/json',
+				);
+			}
+		}
+		foreach ( $links as $link ) {
+			if ( ! isset( $link['url'], $link['rel'], $link['type'] ) ) {
+				continue;
+			}
+			printf( '<link rel="%s" type="%s" href="%s"', esc_attr( $link['rel'] ), esc_attr( $link['type'] ), esc_url( $link['url'] ) );
+			if ( isset( $link['profile'] ) ) {
+				printf( ' profile="%s"', esc_url( $link['profile'] ) );
+			}
+			echo " />\n";
 		}
 	}
 

@@ -214,6 +214,9 @@ final class Cache_Integrations {
 		$entry_dir = trim( str_replace( '\\', '/', dirname( '/' . ltrim( str_replace( '\\', '/', $page_key ), '/' ) ) ), '/' );
 		if ( '' !== $rules_dir && $entry_dir === $rules_dir ) {
 			self::$w3tc_shared_entry_dir = $entry_dir;
+			// A purge can preserve this shared file even when the next response has no Links.
+			self::$w3tc_shared_links = array();
+			self::write_w3tc_shared_header_rules();
 		}
 
 		return $data;

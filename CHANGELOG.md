@@ -6,12 +6,14 @@ Notable user-facing changes in public releases of Serfe AI Discovery.
 
 ### Added
 - Custom MCP Streamable HTTP endpoints alongside official Adapter detection, without storing authentication secrets or probing external endpoints.
+- HTML discovery links for the enabled homepage API Catalog, REST service description and MCP Server Card, and verified llms.txt and sitemap resources, so these signals remain available when a proxy strips HTTP Link headers.
 
 ### Changed
 - Separate MCP discovery status, configuration and validation; show activation and deactivation actions according to the current state.
 - Validate stable WordPress 7.2 integration with PHP 8.1 and 8.6 instead of the release candidate.
 
 ### Fixed
+- Remove obsolete Multisite homepage discovery header rules when the page cache is regenerated without those Links, preserving W3 Total Cache's shared gzip rules.
 - Keep MCP Server Card descriptions within the current v1 schema length limit.
 - Keep Link headers on HTML served from the W3 Total Cache Disk: Enhanced page cache on Apache, including the API Catalog and Markdown alternate links.
 - Let `Accept: text/markdown` requests bypass W3 Total Cache static page cache rules on Apache and nginx, add `Vary: Accept` to HTML served from its Disk: Enhanced cache on Apache, and show the `wp-config.php` code needed for its PHP page cache in Discovery Checks.

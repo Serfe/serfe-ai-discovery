@@ -255,6 +255,14 @@ $regenerated_rules = (string) file_get_contents( $GLOBALS['w3tc_test_rules_path'
 $assert_true( 0 === strpos( $regenerated_rules, W3TC_MARKER_BEGIN_PGCACHE_CACHE ) && false !== strpos( $regenerated_rules, 'AddEncoding gzip .html_gzip' ), 'Regenerates the W3TC block when the shared rules file is missing' );
 $assert_true( false !== strpos( $regenerated_rules, Cache_Integrations::W3TC_MARKER_END ), 'Adds the plugin header block to a regenerated rules file' );
 
+// Simulate a later cache fill without plugin Links; the shared file survives a purge.
+Cache_Integrations::filter_w3tc_pagecache_set( array( 'headers' => array() ), 'example.com/_index_slash_ssl.html', '' );
+$cleared_rules = (string) file_get_contents( $GLOBALS['w3tc_test_rules_path'] );
+$assert_same( $w3tc_rules, $cleared_rules, 'Removes stale homepage Links without changing W3TC gzip rules when no Links are published' );
+Cache_Integrations::filter_w3tc_pagecache_set_header( null, array( 'n' => 'Link', 'v' => $alternate_link ), 'file_generic' );
+$replacement_rules = (string) file_get_contents( $GLOBALS['w3tc_test_rules_path'] );
+$assert_true( false === strpos( $replacement_rules, $catalog_link ) && false !== strpos( $replacement_rules, $alternate_link ), 'A new cache fill replaces rather than accumulates homepage Links' );
+
 unlink( $GLOBALS['w3tc_test_rules_path'] );
 rmdir( $site_dir );
 rmdir( W3TC_CACHE_PAGE_ENHANCED_DIR );
