@@ -7,129 +7,113 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI discovery for WordPress: publish llms.txt, robots.txt signals, Markdown, and Link headers.
+Prepare your WordPress site for AI discovery with llms.txt, Markdown, crawler controls, and actionable readiness checks.
 
 == Description ==
 
-AI Discovery helps your website communicate with AI-powered search engines and agents through clear crawling signals, structured discovery information, and AI-friendly content formats.
+**Make your website easier for AI search engines and agents to discover and understand.**
 
-As AI becomes another way people find information online, you can make your public content easier for compatible systems to discover and interpret. Serfe AI Discovery gives you practical, opt-in controls for `robots.txt`, `llms.txt`, Markdown versions of eligible content, and HTTP Link headers for verified discovery resources.
+Your content already tells visitors what makes your business valuable. Serfe AI Discovery helps you present that same public information in formats that compatible AI tools can find and use, without replacing your website design or your SEO strategy.
 
-This can help compatible services and agents find the public information you choose to expose. It remains one part of your broader site SEO strategy, alongside useful content, technical accessibility, and your established SEO practices.
+Bring your AI discovery essentials together in one WordPress dashboard: publish a curated guide to your site, offer cleaner versions of your content, communicate crawler preferences, and check that your public discovery resources work.
 
-AI Discovery is a practical technical foundation for Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO). These broader disciplines also depend on useful, authoritative content and each platform's own systems. This plugin helps with a key part: making the public content and discovery signals that AI agents can access clearer and easier to validate.
+= A practical step toward AEO and GEO =
 
-= What you can configure =
+Serfe AI Discovery provides a technical foundation for Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO). It complements useful content, established SEO practices, and your broader digital strategy.
 
-You do not have to enable every capability. Start with what suits your website, review the public result, and add more when useful.
+It does not guarantee that ChatGPT, Claude, Gemini, Perplexity, or another platform will crawl, cite, recommend, or rank your website. Each platform decides what it supports and how it uses public information. `llms.txt` is an emerging convention, and support varies.
 
-* `robots.txt` — Review crawler instructions and sitemap references. They are preferences, not access control.
-* `llms.txt` — Publish a concise, human-reviewed guide to public content and key URLs. It is an emerging convention, not a universal standard.
-* Markdown — Offer eligible public pages, posts, archives, products, and supported custom content in a cleaner representation; HTML remains canonical for visitors.
-* Link headers — Advertise verified public `llms.txt` and XML sitemap resources with RFC 8288 Link headers.
-* API Catalog — Optionally describe the public WordPress REST API without creating endpoints or permissions.
-* Discovery Checks — Review discovery files, Markdown, Link headers, the API Catalog, and optional agent-facing resources.
+= Turn your content into an AI-ready foundation =
 
-= Advanced capabilities are yours to implement =
+* **Guide discovery to what matters.** Create and publish `llms.txt`, a reviewed guide to your key pages, products, and public resources.
+* **Make content easier to work with.** Offer Markdown versions of eligible pages, posts, products, and archives while keeping your regular website unchanged for visitors.
+* **Help agents find relevant answers.** Enable public keyword search alongside Markdown so compatible agents can locate eligible content on your site.
+* **Manage crawler preferences with confidence.** Review and publish `robots.txt` instructions alongside your existing SEO setup.
+* **Connect your public capabilities.** Advertise your WordPress REST API through an optional API Catalog and announce an existing MCP server when you have one.
+* **Replace guesswork with checks.** Use Discovery Checks to review public resources, identify configuration issues, and confirm the results of your changes.
 
-The plugin does not create an MCP server, OAuth authorization system, Agent Skills index, or Agentic Commerce integration. After you implement one, Discovery Checks can help verify its expected public endpoint or registered integration.
+= Built to complement your WordPress stack =
 
-Markdown is disabled by default and only eligible public content is published. You control file publication and can review existing virtual or physical responses before replacing them. The plugin does not send content or telemetry to Serfe.
+Keep the tools you already rely on. Compatibility checks cover supported integration points with popular plugins including **WooCommerce, Yoast SEO, Rank Math, WP Rocket, and W3 Total Cache**.
+
+* **WooCommerce:** make eligible public products and catalog archives available in Markdown, without publishing carts, checkout, customer accounts, or private orders.
+* **Yoast SEO and Rank Math:** work alongside your SEO configuration, with guidance for existing robots.txt responses and sitemap discovery.
+* **WP Rocket and W3 Total Cache:** coordinate supported cache exclusions, discovery signals, and cache refreshes. Some hosting and cache configurations require the setup steps described in Technical Notes.
+
+Compatibility applies to the supported features, not every combination of plugin settings, extensions, hosting, or proxies. Discovery Checks helps you verify your own site's public responses.
+
+= Your content. Your choices. =
+
+Start with the features you need and enable more when you are ready. Markdown and the API Catalog require explicit opt-in, and you review discovery files before publishing them. Markdown publication is limited to eligible public content, with exclusions for content types and paths.
+
+No required external service, no telemetry to Serfe, and no need to change how visitors browse your site.
 
 == Installation ==
 
 1. Install and activate Serfe AI Discovery through the WordPress Plugins screen.
-2. Open the top-level AI Discovery menu.
-3. Review Overview and your existing `robots.txt` response.
-4. Draft and review `llms.txt` using current, public, canonical URLs before publishing it.
-5. Enable Markdown only for eligible public content; use Advanced Settings to exclude content types or paths.
-6. Run Discovery Checks and confirm the public responses, including a `.md` URL or `Accept: text/markdown` request.
-
-> **Note:** Using this plugin does not guarantee that an AI model will crawl, cite, recommend, or mention your website. Providers such as OpenAI, Anthropic, Google, and Perplexity use their own evolving criteria to decide what they discover and include in their responses.
-
-== External services ==
-
-This plugin does not require, contact, or send site content to any third-party service. Discovery Checks make bounded loopback requests only to public URLs on your own website, such as `robots.txt`, `llms.txt`, sitemaps, Markdown responses, and any same-origin agent endpoint that you explicitly configure. Each URL must be publicly reachable without authentication; private, password-protected, or login-restricted sites cannot be validated by these checks.
-
-The optional "Is It Agent-Ready" button opens that external website in a new browser tab only after you select it. The plugin does not make that request or transmit data to the service; review that website's own terms and privacy policy before using it.
-
-== Translations ==
-
-Serfe AI Discovery includes bundled local translations for Spanish (Spain), Spanish (Argentina), and Portuguese (Brazil). They work immediately when you select one of those WordPress site languages.
-
-When an approved WordPress.org language pack is available, WordPress uses that community-maintained translation in preference to the bundled fallback. You can help translate the plugin or suggest improvements through the official translation projects:
-
-* [Spanish](https://translate.wordpress.org/locale/es/default/wp-plugins/serfe-ai-discovery/)
-* [Spanish (Argentina)](https://translate.wordpress.org/locale/es-ar/default/wp-plugins/serfe-ai-discovery/)
-* [Portuguese (Brazil)](https://translate.wordpress.org/locale/pt-br/default/wp-plugins/serfe-ai-discovery/)
+2. Open the AI Discovery menu and review your site's current status.
+3. Draft and review your `llms.txt` guide before publishing it.
+4. Enable Markdown for the public content you want to make available.
+5. Review crawler preferences and optionally enable the API Catalog or discovery for an existing MCP server.
+6. Run Discovery Checks, follow any configuration guidance, and review the public result.
 
 == Frequently Asked Questions ==
 
-= What is AI Discovery, and why does my website need it? =
+= Does this replace my SEO plugin? =
 
-AI Discovery makes your website's public content and capabilities easier for AI-powered search engines and agents to find and interpret. As AI becomes another way people discover information online, clear discovery signals and accessible content formats can help your website communicate more effectively with compatible systems.
+No. Serfe AI Discovery complements plugins such as Yoast SEO and Rank Math. Your SEO plugin continues handling its existing responsibilities; AI Discovery adds tools for AI-facing content access and discovery.
 
-= Will this plugin improve my visibility in ChatGPT, Claude, Gemini, Perplexity, or other AI platforms? =
+= Will this change my website's appearance? =
 
-The plugin helps establish technical foundations. No plugin can guarantee appearance in AI-generated answers or recommendations; visibility also depends on content quality, relevance, accessibility, and each platform's policies.
+No. Your HTML pages remain the main experience for visitors. Markdown provides an alternative representation for compatible tools.
 
-= What is llms.txt, and why is it useful? =
+= Can I choose what to publish? =
 
-`llms.txt` is an emerging convention for a structured, curated guide to a website and relevant public content. The plugin lets you review and publish it in a machine-readable format. Support varies between platforms, so treat it as a useful signal rather than a universal requirement.
+Yes. Markdown starts disabled, and you can exclude supported content types or paths. You also control discovery-file publication and optional API Catalog and MCP discovery features.
 
-= How does the plugin work with robots.txt? =
+= Does the plugin create an MCP server? =
 
-The plugin helps you review, validate, and publish crawler instructions through `robots.txt`. They complement your SEO configuration, each crawler interprets them independently, and they are not a security or access-control mechanism.
+No. It helps compatible agents discover a server you already operate, using the official WordPress MCP Adapter integration or a custom Streamable HTTP endpoint. It does not create tools, grant permissions, or manage the server's authentication.
 
-On WordPress Multisite, each site stores and serves its own virtual `robots.txt` and `llms.txt` response without writing to the shared filesystem. Markdown and API Catalog settings also remain configurable per site.
+= How do I know whether my site is ready? =
 
-= What are AI discovery signals? =
+Run Discovery Checks to review the public resources and responses on your site. For a public website, you can also open [Is It Agent-Ready](https://isitagentready.com/) for an independent external check.
 
-They are machine-readable files, headers, and public endpoints that help automated systems find and understand your website. This plugin supports `robots.txt`, `llms.txt`, Markdown alternatives, Link headers, and an optional API Catalog. Provider support varies.
+= Where can I get help? =
 
-= Why does the plugin provide Markdown versions of website content? =
-
-Markdown can offer compatible tools a cleaner, structured representation of public content than complex HTML. When enabled, eligible content is available in Markdown while HTML remains canonical for visitors.
-
-= Can I control whether AI platforms use my content for training? =
-
-The plugin can publish AI-related crawler preferences in `robots.txt` for compatible crawlers. They are not universal enforcement mechanisms. Use authentication and access controls for sensitive information.
-
-= Does this plugin replace Yoast SEO, Rank Math, or another SEO plugin? =
-
-No. It complements existing SEO tools. Those focus on search optimization, metadata, and sitemaps; AI Discovery adds controls for AI crawler communication, public-content accessibility, and machine-readable discovery information.
-
-= Is Serfe AI Discovery compatible with WooCommerce? =
-
-Yes. It can provide Markdown for eligible public products and supported catalog archives. It does not intentionally expose private orders, customer information, carts, checkout, account pages, payment endpoints, hidden products, or business data.
-
-= Does the plugin expose private or restricted website content? =
-
-No. Public Markdown requires public, published content and an unauthenticated request. Administrators can review an explicit `.md` URL while logged in without publishing private or unpublished content. Review your configuration and permissions before enabling features.
-
-= Does the plugin support MCP or Agentic Commerce? =
-
-It focuses on foundational AI Discovery capabilities and does not implement an MCP server, OAuth authorization system, Agent Skills index, or Agentic Commerce solution. After you implement one, Discovery Checks can help verify its expected public discovery state.
-
-= Does the plugin work with W3 Total Cache? =
-
-Yes. With the Disk: Enhanced page cache on Apache, the plugin keeps its Link headers on cached pages through W3 Total Cache's own header rules. `Link` must remain in **Page Cache → Specify page headers**, as it is by default. Purge the page cache after enabling the plugin. With nginx, cached pages served by the web server do not include these headers.
-
-= Does Markdown negotiation work with W3 Total Cache? =
-
-Direct `.md` URLs work. For `Accept: text/markdown` requests, W3 Total Cache can return the cached HTML page before plugins load, so add the short `wp-config.php` code shown in **AI Discovery → Discovery Checks** and purge the page cache. With Disk: Enhanced, W3 Total Cache also updates its rewrite rules; on nginx, reload nginx afterwards.
-
-= How can I check whether my website is ready for AI agents? =
-
-Start with Discovery Checks to confirm public discovery files, Link headers, Markdown responses, and optional resources. You can also use ["Is It Agent-Ready"](https://isitagentready.com/) for a publicly deployed website; external tools cannot inspect local or private environments.
-
-= Where can I get support or professional assistance? =
-
-Serfe AI Discovery is free and open source. Visit the [GitHub repository](https://github.com/Serfe/serfe-ai-discovery) to read documentation, report issues, suggest improvements, or contribute. Serfe also offers GEO Assessments for broader AI-readiness evaluations. Visit [Serfe](https://www.serfe.com/) to learn more.
+Visit the [GitHub repository](https://github.com/Serfe/serfe-ai-discovery) for documentation, issue reporting, and contributions. For professional help with AI readiness and a broader GEO strategy, explore [Serfe's services](https://www.serfe.com/).
 
 == Screenshots ==
 
-1. Overview shows the current state of public discovery features and optional agent-facing resources after Discovery Checks run.
-2. Markdown lets you opt in to Markdown publication for eligible public content and review generated HTML and Markdown URLs.
-3. Robots.txt lets you review crawler instructions, sitemaps, existing-file takeover, and supported content signals before publishing.
-4. AI Files (llms.txt) lets you draft, review, and explicitly publish a concise guide to your current public content.
+1. Overview brings your discovery status and recommended checks together.
+2. Markdown lets you choose eligible public content and review its alternative URLs.
+3. Robots.txt helps you review crawler preferences and publish changes deliberately.
+4. AI Files (llms.txt) helps you draft, review, and publish a guide to your public content.
+
+== Translations ==
+
+Bundled administration translations are available for Spanish (Spain), Spanish (Argentina), and Portuguese (Brazil). Approved WordPress.org language packs take priority when available.
+
+Contribute through the official translation projects: [Spanish](https://translate.wordpress.org/locale/es/default/wp-plugins/serfe-ai-discovery/), [Spanish (Argentina)](https://translate.wordpress.org/locale/es-ar/default/wp-plugins/serfe-ai-discovery/), and [Portuguese (Brazil)](https://translate.wordpress.org/locale/pt-br/default/wp-plugins/serfe-ai-discovery/).
+
+== Technical Notes ==
+
+= Publication and access boundaries =
+
+Requires WordPress 6.2+ and PHP 7.4+; tested up to WordPress 7.2. Markdown is an alternative representation of eligible public content, not a way to bypass access controls. Private, unpublished, password-protected, excluded, and supported sensitive WooCommerce content is not published. Administrators can preview an explicit Markdown URL without making private content public. Review exclusions when using third-party membership or access-control plugins; their restrictions are not automatically supported.
+
+Crawler preferences in `robots.txt` are not access controls and cannot universally prevent AI training. Protect sensitive information with authentication and permissions. The plugin does not implement OAuth, an Agent Skills index, or Agentic Commerce.
+
+= Caching and hosting =
+
+Markdown is available through explicit `.md` URLs and HTTP content negotiation. Generated Markdown is cached independently of HTML page caches, with eligibility checked before serving it. Purge HTML caches after changing discovery publication settings.
+
+For W3 Total Cache, negotiated requests require the `wp-config.php` snippet shown in Discovery Checks because its PHP cache can respond before plugins load. With Disk: Enhanced, regenerate W3TC's web-server rules too; nginx requires a reload after its configuration changes. On Apache, preserving cached Link headers requires `Link` in W3TC's page-header list and the necessary `.htaccess` overrides. W3TC-generated nginx cache locations do not preserve these Link headers or add `Vary: Accept`; the cache-filling response can also retain W3TC's own Vary value. Review shared-cache behavior for your hosting setup. Explicit `.md` URLs do not need the negotiation snippet.
+
+On WordPress Multisite, discovery-file publication uses virtual responses per site rather than writing to the shared filesystem. Settings remain configurable per site. See the [project documentation](https://github.com/Serfe/serfe-ai-discovery) for integration details and limitations.
+
+= External services and privacy =
+
+No third-party service is required, and the plugin sends no telemetry or site content to Serfe. Discovery Checks request public resources on your own site. Administrator-registered service health URLs may also be requested when an administrator starts a check; saving a custom MCP endpoint does not contact it or store authentication secrets.
+
+The optional Is It Agent-Ready button opens an external website in a new tab only when selected. That visit is handled by your browser and is subject to the external service's terms and privacy policy. Checks require publicly reachable resources; authentication-protected sites cannot be fully validated.
